@@ -19,14 +19,25 @@ According to the [Readme](https://github.com/git/git/blob/master/README.md):
 
 ### Why git?
 
+<dic class="container">
+<div class="column">
+
 * Free and open source
 * Fast, do all operations locally
 * Efficient in compressing and storing data
 
+</div>
+<div class="column">
+
+![](assets/why_git_reddit_post.png)
+
+</div>
+</div>
+
 Notes:
 
-* Git is a free and open source version control system (VCS), that let's you keep track of changes in your files.
 * It's fast, since all operations are performed locally, and is also efficient in compressing and storing data.
+* So why git? To not blaming AI that it messed up our project.
 
 ---
 
@@ -35,9 +46,9 @@ Notes:
 <dic class="container">
 <div class="column">
 
+* **Working directory** - Local files currently checked out. Current state of the project.
+* **Staging area** - Temporary space for changes before committing
 * **Repository** - Storage for project files and history (can be local or remote)
-* **Working tree** - Local files currently checked out. Current state of the project.
-* **Staging Area** - Temporary space for changes before committing
 
 </div>
 <div class="column">
@@ -49,16 +60,8 @@ Notes:
 
 Notes:
 
-* **Commit** - A snapshot of the changes
-* **HEAD** - Pointer to the current commit
-
-Staging area also called as **Index**
+* Staging area also called as **Index**
 Alternatively the iamges from here:
-
-![](https://git-scm.com/book/id/v2/images/lifecycle.png)
-<https://kodekloud.com/blog/how-git-works/>
-<https://imgs.search.brave.com/EhxWoAuU3WVbKIgGArT_YRcruA34JUd8UTaVwUSWjM8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9iYWNr/bG9nLmNvbS9hcHAv/dGhlbWVzL2JhY2ts/b2ctY2hpbGQvYXNz/ZXRzL2ltZy9ndWlk/ZXMvZ2l0L2Jhc2lj/cy9naXRfd29ya2Zs/b3dfMDAyLnBuZw>
-<https://miro.medium.com/v2/resize:fit:1400/1*FpELw_7mZrajGkYWPg73og.png>
 
 ---
 
@@ -98,44 +101,259 @@ Notes:
 
 ## Advanced git add
 
-```shell
-git add -p
-git add dc_fw*
-git add *.txt
-git add --exclude=*.log
+```bash
+git add --patch (-p)     # Interactive staging, you can add changes hunk by hunk
+git add .                # Add everything in the current folder
+git add dc_fw            # Add files in a specific folder
+git add *.txt            # Add every txt file
+git add --exclude=*.log  # Exclude specific files
 ```
 
 Notes:
 
-* `-p` stand for `--patch` - Interactive staging, you can add changes hunk by hunk
-* Hunk: Block of changes in a file diff
+* What is a hunk? It is a block of changes, I will show you in an example
 
-TODO: Ezekhez valamiért nincs rendes bash highlight
-<https://github.com/highlightjs/highlight.js/issues/1926>
+TODO: Kipróbálni a git add -e -t
 
 ---
 
-## Reset things
+## Good commit
+
+* Changes which are logically belongs together
+* Building
+* Meaningful commit message
+  * You can also use longer description
 
 ```bash
-git rm --cached <filename> # Unstage a file
-git rm --cached -r .       # Unstage everything in the current folder
-git reset --mixed
-git restore
+git commit -m "short message" -m "longer message to explain why I have did this"
 ```
+
+Notes:
+
+* It is building standalone, not only together with 5 other commits.
+* In git overall it is really hard to lost something what is alreddy commited. It will be exist in the history forever, just perhaps there is no pointer which points to it.
 
 ---
 
 ### Stash like a pro
 
 ```bash
-git stash save "message"
-git stash list
-git stash show
-git stash show -p stash@{2} or git stash show -p 2
+git stash save "message"    # Stash with a message
+git stash save -u           # Stash untracked files as well
+git stash list              # Look into stash
+git stash show stash@{2}    # Look into a specific stash entry - summary
+git stash show -p 2         # Look into a specific stash entry - detailed diff
+git stash apply/pop/drop 3  # Apply/pop/drop the a stash entry
+```
+
+Notes:
+
+* You can add a message to a stash entry as well
+* If you just type `git stash` the default behavior is the save
+* If you want to stash untracked files as well, yo can do with the `-u` option
+* You can look list your stash entries and you can look into any of the entries. You can even apply any entry not just the top.
+* Overall it is recommended to keep the stash clean and only using it short term. Everything that is needed, should be commited, pushed somwhere. If something lies too long in the stash, then it is probably not needed.
+
+TODO:
+
+Ezután a patch-elés? mint másik mód egy változtatás elmentésére később
+
+---
+
+## Reset things
+
+```bash
+git restore --staged <filename>  # Unstage the given file
+git restore --staged .           # Unstage the current folder
+git reset                        # Unstage everything
+git reset <filename>             # Unstage the changes in a file
+
+git revert <commit SHA>          # Revert a specific commit (this will create a new commit)
+```
+
+Notes:
+
+* There is a lot of options to unstage something
+* With the `restore` command we can unstage things
+* The good thing in `git revert` that is non-descructive, you can revert a buggy commit without rewriting the git history.
+
+---
+
+## Dont't lose your HEAD
+
+* **HEAD** - Points to the last commit
+* **ORIG_HEAD** – A backup reference to HEAD before drastic changes
+* **FETCH_HEAD** - The most recently fetched branch
+* **MERGE_HEAD** - The commit(s) that is being merged with `git merge`
+* **CHERRY_PICK_HEAD** - The commit that is being cherry-picked
+
+```bash
+git reflog  # The history of HEAD
+```
+
+Notes:
+
+* You probably already now what HEAD is, it is apointer which points to the last commit
+* Beside HEAD, there are other pointers
+* The most important is ORIG_HEAD: Before drastic changes (like rebase, merge or reset), git creates a backup from the HEAD, so we recover from any change.
+* The others are not used that many times, I just listed them.
+* What is more interesting, beside the ORIG_HEAD, that actually the whole history of HEAD is stored. I will show examples for that later on.
+
+More info: <https://www.atlassian.com/git/tutorials/refs-and-the-reflog>
+
+---
+
+## Conflict resolution
+
+Notes:
+
+* But first let's see what is the two conflict resolution option
+
+---
+
+## Merge
+
+* Creates a special merge commit, which has two parents
+* Does not overwrite the history, but could lead to a messy history
+
+```mermaid
+gitGraph LR:
+    commit id: "A"
+    commit id: "B"
+    branch feature
+    commit id: "C"
+    commit id: "D"
+    checkout main
+    commit id: "E"
+    commit id: "F"
+    merge feature
+```
+
+Notes:
+
+TODO: Foxtrot merge
+
+---
+
+## Rebase
+
+* Results in a much cleaner project history
+* BUT: Rewrites the history!
+  * Use with caution
+* Golden rule: Only for private branches
+  * `git push --force-with-lease`
+
+```mermaid
+gitGraph LR:
+    commit id: "A"
+    commit id: "B"
+    branch feature_old
+    commit id: "C" type: REVERSE
+    commit id: "D" type: REVERSE
+    checkout main
+    commit id: "E"
+    commit id: "F"
+    branch feature
+    commit id: "C2"
+    commit id: "D2"
+```
+
+Notes:
+
+* Rebase is a really great tool
+* Golden rule: Don't use rebase on branches that are shared with others, it could break the collaboration.
+  * If you do, push your changes with `git push --force-with-lease`
+
+---
+
+## Fixing things up
+
+```bash
+git commit --amend          # Attach something to the last commit
+git reset --soft HEAD^      # Reset the last commit, but keep the changes staged
+git reset --mixed HEAD^     # Reset the last commit, keep changes unstaged
+
+git reset --hard HEAD~2     # Reset the last two commit, discard changes
+git reset --hard ORIG_HEAD  # Recover with ORIG_HEAD
+
+git reflog
+git reset --hard HEAD@{2}
+
+git reset --hard origin/develop  # Reset back to the state of develop on the remote
+```
+
+Notes:
+
+TODO: Ezt lehet interaktívan kéne kérdezgetni. Én mondom a use case-t, közönség a megoldást. És emellett akár meg is csinálhatom terminálba is.
+
+* Have you forgot to add something in the last commit? The easiest way is to change it by `git commit --amend`. Via this you can also add something to the commit and edit the commit message if you would like.
+* Do you want to split the last commit to two commits? You can either used `git reset --soft` or `git reset --mixed` depending on if you want to have your changes staged or unstaged.
+
+Okey, going harder.
+
+* Let's say you completely want to remove your last 2 commits, you can do that by `git reset --hard` and add the grandparent of HEAD.
+* Then you realize that you still want that two commit
+* What if you mess up a rebase and want to recover to the latest state
+
+* If everything messed up you can still revert to the state of origin
+
+---
+## Find a bug
+
+TODO: git bisect
+
+---
+
+## Going remote
+
+Let's speed up cloning
+
+```bash
+git clone --depth 1 <repo-url>  # If you don't care about the history just want the repo
+git pull --unshallow            # Unhallow a clone
+
+git clone --recurse-submodules -j 8 --shallow-submodules <repo-url>  # Cloning with shallow submodules
+git submodule update --init --recursive -j 8 --recommend-shallow     # Update with shallow submodules
+
+git clone --filter=blob:none
+git clone --single-branch --branch develop
+```
+
+Notes:
+
+* There are a bunch of commands, with which you can speed up your communication with the remote.
+* `--shallow-submodules` - Will clone only the current commit in the submodules
+
+---
+
 ```
 
 ---
+## Corporate friendly workflow
+
+* Create branches locally, not in JIRA!
+* Don't push the branch until it is really necessary!
+* Open a PR after you already tested your changes locally!
+  * If something not testable locally -> Parametrized job
+  * If someone already wants to review your code -> Draft PR
+
+Notes:
+
+* Why? Because others will download your branch next time when they fetch or pull, and actually no one cares of your new empty branch
+* Only push your branch if you want to share the changes with someone or already finished your task and wants to open a PR.
+  * You can even cleanup your history with interactive rebase.
+  * Remote is not for backup, the commits itself a backup.
+* Moreover you can already test a lot of things locally before pushing.
+* Only open a PR, when your feature is really ready, so it is building, you have tested against unittest and so on. If there are things that you can't test locally, but you know that your PR could have an effect on e.g. cloe, then you can run parametrized job. And open a PR only after that.
+  * Someone wants to start already with the review -> DRAFT PR.
+
+These will result
+
+* Decrease the burden on our resources
+* The quality of our work submitted to review will increase
+* With that we can save time for the reviewer
+* And overall communicating wtih the remote will be faster
+
 ## Want to know more?
 
 * `man git`
