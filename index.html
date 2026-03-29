@@ -32,9 +32,23 @@
     <script>
 
         // Valamiert a gitGraph beallitasok nem mukodnek
+        // Options: https://revealjs.com/config/
         Reveal.initialize({
+            // Display the page number of the current slide
             slideNumber: 'c/t',
+
+            // Add the current slide number to the URL hash so that reloading the
+            // page/copying the URL will return you to the same slide
+            hash: true,
+
+            // Enable support for jump-to-slide navigation shortcuts
             jumpToSlide: true,
+
+            // Flags if we should show a help overlay when the question-mark
+            // key is pressed
+            help: true,
+
+            // reveal.js plugins
             plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealMermaid],
             mermaid: {
                 theme: "dark",
