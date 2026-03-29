@@ -161,28 +161,6 @@ Notes:
 
 ---
 
-## Random tips
-
-```bash
-git mv                           # Tells git that you actually moved a file
-
-git log --oneline                # More concise view of the commits
-git log -x <file>                # Shows the last x commit when 'file' was modified
-git log diff-filter=D -- <file>  # Shows when 'file' was deleted
-```
-
-Notes:
-
-* For renaming files always use `git mv`!
-* You can get the last x commit, when a file was modified
-* And a more advanced one, to figure out in which commit a file was deleted
-
-Demo:
-
-* The difference between `mv` and `git mv`
-
----
-
 ## Reset things
 
 ```bash
@@ -308,9 +286,59 @@ Notes:
 
 ---
 
+## Fixing things up
+
+```bash
+git commit --amend           # Attach something to the last commit
+```
+<!-- .element: class="fragment" -->
+
+```bash
+git reset --soft HEAD^       # Reset the last commit, but keep the changes staged
+git reset --mixed HEAD^      # Reset the last commit, keep changes unstaged
+```
+<!-- .element: class="fragment" -->
+
+```bash
+git reset --hard HEAD~2      # Reset the last two commit, discard changes
+```
+<!-- .element: class="fragment" -->
+
+```bash
+git reset --hard ORIG_HEAD   # Recover with ORIG_HEAD
+```
+<!-- .element: class="fragment" -->
+
+```bash
+git reflog                   # Stores the whole history of HEAD
+git reset --hard HEAD@{2}    # Going back 2 entry in the reflog
+```
+<!-- .element: class="fragment" -->
+
+```bash
+git reset --hard origin/develop  # Reset back to the state of develop on the remote
+```
+<!-- .element: class="fragment" -->
+
+Notes:
+
+Let's make it a little bit interactive, I'm telling you cases and you can tell me, which git command should I use.
+
+* Have you forgot to add something in the last commit? The easiest way is to change it by `git commit --amend`. Via this you can also add something to the commit and edit the commit message in the same time.
+* Do you want to split the last commit to two commits? You can either used `git reset --soft` or `git reset --mixed` depending on if you want to have your changes staged or unstaged.
+
+Okey, going harder.
+
+* Let's say you completely want to remove your last 2 commits, you can do that by `git reset --hard` and going back 2 commit with the HEAD.
+* Then you realize that you still want that two commit, you can recover with ORIG_HEAD.
+* What if you mess up a rebase and want to recover, but you have already made other things as well, so ORIG_HEAD can't save you.
+* Everything messed up you want to have the same state as on origin
+
+---
+
 ## Demo time
 
-* [learngitbranching.js](https://learngitbranching.js.org/?NODEMO)
+[learngitbranching.js](https://learngitbranching.js.org/?NODEMO)
 
 Notes:
 
@@ -345,36 +373,25 @@ git reset --hard main~3 # Oh, I have messed up everything
 
 ---
 
-## Fixing things up
+## Random tips
 
 ```bash
-git commit --amend          # Attach something to the last commit
-git reset --soft HEAD^      # Reset the last commit, but keep the changes staged
-git reset --mixed HEAD^     # Reset the last commit, keep changes unstaged
+git mv                           # Tells git that you actually moved a file
 
-git reset --hard HEAD~2     # Reset the last two commit, discard changes
-git reset --hard ORIG_HEAD  # Recover with ORIG_HEAD
-
-git reflog                       # The whole history of HEAD
-git reset --hard HEAD@{2}        # Going back 2 entry in the reflog
-
-git reset --hard origin/develop  # Reset back to the state of develop on the remote
+git log --oneline                # More concise view of the commits
+git log -x <file>                # Shows the last x commit when 'file' was modified
+git log diff-filter=D -- <file>  # Shows when 'file' was deleted
 ```
 
 Notes:
 
-TODO: Ezt lehet interaktívan kéne kérdezgetni. Én mondom a use case-t, közönség a megoldást. És emellett akár meg is csinálhatom terminálba is.
+* For renaming files always use `git mv`!
+* You can get the last x commit, when a file was modified
+* And a more advanced one, to figure out in which commit a file was deleted
 
-* Have you forgot to add something in the last commit? The easiest way is to change it by `git commit --amend`. Via this you can also add something to the commit and edit the commit message if you would like.
-* Do you want to split the last commit to two commits? You can either used `git reset --soft` or `git reset --mixed` depending on if you want to have your changes staged or unstaged.
+Demo:
 
-Okey, going harder.
-
-* Let's say you completely want to remove your last 2 commits, you can do that by `git reset --hard` and add the grandparent of HEAD.
-* Then you realize that you still want that two commit
-* What if you mess up a rebase and want to recover to the latest state
-
-* If everything messed up you can still revert to the state of origin
+* The difference between `mv` and `git mv`
 
 ---
 
