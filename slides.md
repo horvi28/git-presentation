@@ -37,7 +37,7 @@ According to the [Readme](https://github.com/git/git/blob/master/README.md):
 Notes:
 
 * It's fast, since all operations are performed locally, and is also efficient in compressing and storing data.
-* So why git? To not blaming AI that it messed up our project.
+* So why git? Because you can't blame AI if you can't use it. (or not even know that it exits, as the example shows on the screenshoot)
 
 ---
 
@@ -66,6 +66,8 @@ Alternatively the iamges from here:
 ---
 
 ## Under the hood
+
+<!-- .slide: data-visibility="hidden" -->
 
 <dic class="container">
 <div class="column">
@@ -102,7 +104,7 @@ Notes:
 ## Advanced git add
 
 ```bash
-git add --patch (-p)     # Interactive staging, you can add changes hunk by hunk
+git add --patch / -p     # Interactive staging, you can add changes hunk by hunk
 git add .                # Add everything in the current folder
 git add dc_fw            # Add files in a specific folder
 git add *.txt            # Add every txt file
@@ -112,8 +114,6 @@ git add --exclude=*.log  # Exclude specific files
 Notes:
 
 * What is a hunk? It is a block of changes, I will show you in an example
-
-TODO: Kipróbálni a git add -e -t
 
 ---
 
@@ -138,7 +138,7 @@ Notes:
 ## Random tips
 
 ```bash
-git mv   # Tells git that you actually moved a file
+git mv                           # Tells git that you actually moved a file
 
 git log --oneline                # More concise view of the commits
 git log -x <file>                # Shows the last x commit when 'file' was modified
@@ -177,10 +177,6 @@ Notes:
 * If you want to stash untracked files as well, yo can do with the `-u` option
 * You can look list your stash entries and you can look into any of the entries. You can even apply any entry not just the top.
 * Overall it is recommended to keep the stash clean and only using it short term. Everything that is needed, should be commited, pushed somwhere. If something lies too long in the stash, then it is probably not needed.
-
-TODO:
-
-Ezután a patch-elés? mint másik mód egy változtatás elmentésére később
 
 ---
 
@@ -254,8 +250,6 @@ gitGraph LR:
 ```
 
 Notes:
-
-TODO: Foxtrot merge
 
 ---
 
