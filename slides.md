@@ -298,6 +298,48 @@ Okey, going harder.
 * If everything messed up you can still revert to the state of origin
 
 ---
+
+## Interactive rebase
+
+* Clean up your branch before push
+* Merge commits
+* Fixing older commits
+
+```bash
+pick    # Use the commit as is
+reword  # Edit the commit message
+squash  # Combine with the previous commit
+fixup   # Like squash, but discard this commit's message
+edit    # Stop for editing
+drop    # Remove the commit
+```
+
+Notes:
+
+By default, the git pull command performs a merge, but you can force it to integrate the remote branch with a rebase by passing it the --rebase option.
+
+---
+
+## Fix with interactive rebase
+
+* Option 1: Create a new commit then rebase
+
+  ```bash
+  git commit -m "Fix bug"
+  git rebase -i <commit-id>
+  ```
+
+* Option 2: Use the `--fixup` and `--autosquash` feature
+
+  ```bash
+  git commit --fixup=<commit-id>
+  git rebase --autosquash
+  ```
+
+* Option 3: Rebase with edit mode
+
+---
+
 ## Find a bug
 
 ```bash
