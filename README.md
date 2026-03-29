@@ -24,7 +24,7 @@ Then, open your browser and go to `http://localhost:8000`.
 
 #### Visual Studio Code Live Server extension
 
-1. Install the Live Server extension from the VS Code marketplace.
+1. Install the **Live Server** extension from the VS Code marketplace.
 2. Open your project folder in VS Code.
 3. Right-click on `index.html` and select "Open with Live Server" or click on the "Go Live" button in the lower right corner.
 
@@ -39,7 +39,7 @@ It is also updated automatically on save.
 
 * Since the presentation itself is a repository, you can directly try out the commands in the presentation.
 * Additionally, there are shell scripts in the repository that will create a folder for specific exercises and prepare a nested repository.
-  * In the nested repository, you can try out Git commands.
+  * In the nested repository, you can try out the presented Git commands.
   * The shell script will also provide instructions for usage.
 
 ## git add
@@ -52,7 +52,6 @@ It is also updated automatically on save.
 
 * Run the `./git_bisect_example.sh` script.
 * The script will provide instructions on what you should do.
-* Be aware that there is a trick: The `healthcheck.sh` script is deleted in the last commit. You have to reset it first! -> Yet another opportunity to practice.
 
 ## Recommended Settings
 

@@ -33,7 +33,7 @@ Notes:
 
 * First of all, Git is free and open source.
 * It's fast because all operations are performed locally, and it is efficient in compressing and storing data.
-* So why Git? Because you can't blame AI if you can't use it (or don't even know it exists, as the example in the screenshot shows).
+* So why Git? Because you can't blame AI if you lose your code and can't recover it.
 
 ---
 
@@ -91,7 +91,7 @@ git init
 Notes:
 
 * That's it. It's that simple.
-* To start using Git, you don't need any GitHub, Bitbucket, or other accounts. Just type `git init` in a folder you want to track with Git, and everything is ready.
+* To start using Git, you don't need any GitHub, Bitbucket, or other accounts. Just type `git init` in a folder you want to track with Git, and everything is ready. Of course git itself should be installed on your machine.
 * Why I want to emphasize this? Because tracking your side projects with Git is great and can save you from losing changes or help you recover if you mess something up.
 * You can add a Git remote later if you want to share your project or collaborate.
 * As an example, I keep all my notes in markdown files and track them with Git. Overkill? Maybe, but this way, I can keep all my notes in sync across my devices.
@@ -140,7 +140,11 @@ Notes:
 
 Demo:
 
-* `./git_add_example.sh`
+```bash
+./git_add_example.sh
+cd git_add_example
+git add --patch
+```
 
 ---
 
@@ -202,7 +206,7 @@ Notes:
 * Besides HEAD, there are other pointers:
   * **ORIG_HEAD** is the most important. Before drastic changes (like rebase, merge, or reset), Git creates a backup of HEAD so you can recover from any changes.
   * The others are less commonly used, but they are listed here for reference.
-* What's more interesting is that the entire history of HEAD is stored. I'll show examples of this later.
+* What's more interesting is that the entire history of HEAD is stored. That is the `git reflog`, I'll show examples of this later.
 
 More info:
 
@@ -274,7 +278,7 @@ Notes:
 * Fix older commits (fixup)
 
 ```bash
-pick    # Use the commit as is
+pick    # Use the commit as it is
 reword  # Edit the commit message
 squash  # Combine with the previous commit
 fixup   # Like squash, but discard this commit's message
@@ -326,14 +330,14 @@ Notes:
 
 Let's make it a little bit interactive. I'll describe scenarios, and you can tell me which Git command would you use.
 
-* Have you forgotten to add something in the last commit? - The easiest way is to change it with `git commit --amend`. This allows you to add something to the commit and edit the commit message at the same time.
-* You want to split the last commit into two commits. - You can use either `git reset --soft` or `git reset --mixed`, depending on whether you want your changes staged or unstaged.
+* Have you forgotten to add something in the last commit? - The easiest way is to change it with `git commit --amend`. This allows you to add something to the last commit and edit the commit message at the same time.
+* You want to split the last commit into two commits. - You can use either `git reset --soft` or `git reset --mixed`, depending on whether you want your changes staged or unstaged. As we want to create two other commit, make sense to use `--mixed` and only add those files to the staging area again that we want to commit first.
 
 Okay, going harder.
 
 * Let's say you completely want to remove your last two commits. - You can do that with `git reset --hard`.
-* Then you realize that you still want those two commits. - You can recover with `ORIG_HEAD`.
-* What if you mess up a rebase and want to recover, but you've already made other changes, so ORIG_HEAD can't save you?
+* Then you realize that you still want those two commits. - You can recover with `ORIG_HEAD`. As I said it is really hard to lose something that is already committed.
+* What if you messed up a rebase and want to recover, but you've already made other changes, so ORIG_HEAD can't save you? - You can use `git reflog`
 * Everything is messed up, and you want to have the same state as on origin.
 
 ---
@@ -378,23 +382,23 @@ git reset --hard main~3 # Oh, I messed up everything, let's go back to the begin
 ## Random tips
 
 ```bash
-git mv                            # Tells git that you actually moved a file
-
-git log --oneline                 # More concise view of the commits
-git log -1 <file>                 # Shows the last commit when 'file' was modified
-git log --diff-filter=D -- <file>   # Shows when 'file' was deleted
-git show --name-only --pretty=""  # Shows the modified files' names only
+git mv                             # Tells git that you actually moved a file
+git log --oneline                  # More concise view of the commits
+git log -1 <file>                  # Shows the last commit when 'file' was modified
+git log --diff-filter=D -- <file>  # Shows when 'file' was deleted
+git show --name-only --pretty=""   # Shows the modified files' names only
 ```
 
 Notes:
 
-* For renaming files, always use `git mv`!
+* For renaming files, always use `git mv`! Otherwise git perhaps will think that you deleted the old file and created a new one.
 * You can get the last x commits when a file was modified.
-* And a more advanced one: to figure out in which commit a file was deleted.
+Or you can even figure out in which commit a certain file was deleted.
 
 Demo:
 
 * The difference between `mv` and `git mv`
+* `git log -4 index.html`
 
 ---
 
@@ -413,15 +417,22 @@ git bisect old/new           # Alternative terms
 
 Notes:
 
-* There is a `healtcheck.sh` script in the repo, which returns true if the repo is in working state, an returns false if not. Beside that it also echo "OK" or "NOK".
+* There is a `healtcheck.sh` script in the repo, which returns true if the repo is in working state, and returns false if not. Beside that it also echo "OK" or "NOK".
   * Under the hood it just az `exit 0` or `exit 1`.
   * But the good thing the we can use this script to automate bisecting.
+* Let's find the buggy commit.
 
 Demo:
 
-* `./git_bisect_example.sh`
-  * `./healthcheck.sh`
-  * `git reset --hard HEAD^`
+* Prepare the bisecting repo:
+
+  ```bash
+  ./git_bisect_example.sh
+  cd git_bisect_example
+  ./healthcheck.sh
+  git reset --hard HEAD^`
+  ```
+
 * Bisecting
   * Manual
     * Start bisect: `git bisect start`
@@ -460,7 +471,7 @@ Demo:
 
 * After fixing it with rebase, we can go back with the help of reflog.
 
-More info:
+More info about the autosquash and fixup:
 
 * <https://blog.gitbutler.com/git-autosquash/>
 
@@ -680,7 +691,7 @@ git config --local alias.workon '!f() { git checkout -b $1 origin/$1; }; f'
 ```
 
 * Only use it when you have learned the command
-* `!` indicates that the alias is a shell command
+* `!` indicates that the alias should be run as a shell command not as a Git command
 
 Notes:
 
