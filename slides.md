@@ -80,6 +80,22 @@ Alternatively the iamges from here:
 
 ---
 
+## Getting started
+
+```bash
+git init
+```
+
+Notes:
+
+* That's it. You don't need any GitHub, Bitbucket whatever account. You just type `git init` in a folder that you want to track by git and everything is ready.
+* Why I want to emphasize this? Because tracking your side project by git is great and could save you from lost changes or recover if you mess up something.
+* And the best things that it is really simple to start using it.
+* You can use a git remote later on if you would like to share your project or want to collaborate.
+* An example, I'm keeping all of my notes in markdown files and tracking it by git. Overkill? Maybe, but this way I can also keep all of my notes in sync across my devices.
+
+---
+
 ## Advanced git add
 
 ```shell
