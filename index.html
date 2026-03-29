@@ -24,14 +24,25 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/markdown/markdown.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/notes/notes.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.4.1/plugin/mermaid/mermaid.js"></script>
 
-    <!-- Add languages to higlight -->
-    <!-- TODO: Ezek lehet nem is kellenek -->
+    <!-- Highlight.js, de ezek lehet nem is kellenek -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/languages/bash.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/languages/shell.min.js"></script>
     <script>
+
+        // Valamiert a gitGraph beallitasok nem mukodnek
         Reveal.initialize({
-            plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+            plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealMermaid],
+            mermaid: {
+                theme: "dark",
+                gitGraph: {
+                    showBranches: false,
+                    parallelCommits: true,
+                    rotateCommitLabel: false,
+                    showCommitLabel: false
+                }
+            },
             width: "100%",
             height: "100%",
             margin: 0.1
