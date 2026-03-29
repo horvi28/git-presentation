@@ -367,25 +367,82 @@ Let's speed up cloning
 
 ```bash
 git clone --depth 1 <repo-url>  # If you don't care about the history just want the repo
-git pull --unshallow            # Unhallow a clone
+git pull --unshallow            # Unshallow a clone later
 
-git clone --recurse-submodules -j 8 --shallow-submodules <repo-url>  # Cloning with shallow submodules
-git submodule update --init --recursive -j 8 --recommend-shallow     # Update with shallow submodules
+git clone --recurse-submodules --shallow-submodules <repo-url>  # Cloning with shallow submodules
+git submodule update --init --recursive --recommend-shallow     # Update with shallow submodules
 
-git clone --filter=blob:none
-git clone --single-branch --branch develop
+git clone --single-branch --branch develop <repo-url>  # Focusing only a specific branch
+
+git clone --filter=blob:none <repo-url>  # Clone blobless repository
 ```
 
 Notes:
 
-* There are a bunch of commands, with which you can speed up your communication with the remote.
-* `--shallow-submodules` - Will clone only the current commit in the submodules
+* There are a bunch of commands, with which you can speed up the cloning or overall the communication with remote.
+* `--depth 1` - if you don't care about the history, this will only pull the current state of the repo.
+* `--shallow-submodules` - Will clone only the latest commit in the submodules, so like `depth 1` for the submodules. Similarly you can also use this when updating the submodules.
+* `--single-branch` - is helpful for working on a specific branch without fetching others.
+* `--filter=blob:none` - I don't want to go into the details, but it is ideal when file contents are not immediately needed. However, it makes `git blame` slower, as the history is pulled at that time, not during cloning.
+
+More info:
+
+* <https://speakerdeck.com/schacon/so-you-think-you-know-git>
 
 ---
 
+## Comparison
+
+| Clone method           |   Size    |  Time   |
+| :--------------------- | :-------: | :-----: |
+| Full repo              |  3.9 GiB  | 13m 25s |
+| `--depth 1`            | 59.1 MiB  | 0m 54s  |
+| `--shallow-submodules` |  3.9 GiB  | 10m 12s |
+| `--single-branch`      | 2.59 GiB  | 7m 58s  |
+| `--filter=blob:none`   | 448.4 MiB | 2m 23s  |
+
+Notes:
+
+* I have made some statistics with the checkout time and size.
+* I have used the old OD repository on Bitbucket, because that has a quite big history compared to the new repository on GitHub.
+* You can see that the most fastest option is the depth 1, where we don't download any history information. Which actually means that the biggest proportion in a repository is the history compared to the actual text files.
+
+---
+
+## Single branch
+
+* Only pull what is necessary!
+
+```bash
+git clone --single-branch --branch develop <repo-url>
+
+git pull origin develop  # To pull only develop
+
+git checkout -b my-fancy-branch origin/my-fancy-branch # To checkout a branch from remote
 ```
 
+| Scenario*               |  Time  |
+| :---------------------- | :----: |
+| git pull                | 31.09s |
+| git pull origin develop | 0.91s  |
+
+*Here the develop was behind origin by 264 commits
+
+Notes:
+
+* As usually everybody working on their own branch, we don't care about other's branches, only ours and the develop. So why to fetch and pull them?
+* Okey but what single branch exactly means? We can either specify a branch of interest at cloning or change it later in the gitconfig.
+* The downside that if we want to check out a branch which only exists on the remote, we have to specify that in the checkout command.
+
+Demo:
+
+* Show this in the terminal with `--dry-run`
+  * `time git pull --dry-run`
+  * `time git pull origin develop --dry-run`
+* The change in the config and show again: `nano .git/config`
+
 ---
+
 ## Corporate friendly workflow
 
 * Create branches locally, not in JIRA!
