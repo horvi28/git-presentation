@@ -290,6 +290,43 @@ Notes:
 
 ---
 
+## Demo time
+
+* [learngitbranching.js](https://learngitbranching.js.org/?NODEMO)
+
+Notes:
+
+* Okey I have talked about a lot of stuff, let's put things together.
+* If you don't know "learngitbranching", it is a really great tool to learn git, as the name suggest.
+* And it also visualize what happening under the hood, after our commands.
+
+Demo:
+
+```bash
+git commit              # Okey let's commit something
+git branch b1           # Create a branch
+git commit              # A commit again on main
+git checkout b1
+git commit              # Make two commit there
+git commit              # Now we have changes, on main which we don't have
+git checkout HEAD~2     # Ah let's go back because I want to create another branch (DETACHED)
+git checkout -b b2      # Create a new branch and directly check it out
+git commit
+git checkout b1         # Let's go back to b1
+git merge main          # If need that specific commit,w e can merge main into our branch
+git reset --hard HEAD^  # Ah it is so ugly, we rather want to use rebase
+git rebase main         # Rebase on main
+git rebase -i main      # Change the order, why? ...
+git commit --ammend     # ..because Ih ave forgot to add something to C4
+git cherry-pick C6      # Let's say I need that commit from C6
+git revert HEAD         # But I don't really need it, I just want to test it
+git reset --hard main~3 # Oh, I have messed up everything
+```
+
+* As you can see the commits are still exists just there are no pointer which points to it.
+
+---
+
 ## Fixing things up
 
 ```bash
