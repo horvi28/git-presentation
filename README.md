@@ -53,3 +53,90 @@ It is also updated automatically on save.
 * Run the `./git_bisect_example.sh` script.
 * The script will provide instructions on what you should do.
 * Be aware that there is a trick: The `healthcheck.sh` script is deleted in the last commit. You have to reset it first! -> Yet another opportunity to practice.
+
+## Recommended Settings
+
+Here are some recommended settings that you can add to your global Git config (`~/.gitconfig`).
+
+```ini
+### Recommended Settings
+[column]
+    ui = auto               # Show branches in columns
+[branch]
+    sort = -committerdate   # Order branches by recent commit
+[push]
+    autoSetupRemote = true  # Automatically set up your local branch on the remote (useful when you create your branch locally)
+[pull]
+    rebase = true           # Rebase on pull by default (instead of merge)
+[help]
+    autocorrect = prompt    # If you mistype something, Git will prompt you to run the corrected command
+[diff]
+    algorithm = histogram   # Use the histogram algorithm for better diff results
+    colorMoved = plain      # Highlight moved lines in the diff view with different colors
+
+### Optional Settings (Matter of taste)
+[fetch]
+    prune = true            # Clean up branches on fetch
+    pruneTags = true        # Clean up tags on fetch
+[rerere]
+    enabled = true          # REuse REcorded REsolution
+    autoupdate = true       # Auto-update the REcorded REsolution
+[rebase]
+    autoSquash = true       # Enable `rebase --autosquash` by default
+    autoStash = true        # Before rebase, Git saves your stash and then re-applies it
+
+### Aliases (Optional)
+[alias]
+    adog = log --all --decorate --oneline --graph
+    workon = "!f() { git checkout -b $1 origin/$1; }; f"
+```
+
+More on the topic:
+
+* <https://blog.gitbutler.com/how-git-core-devs-configure-git/>
+
+### Single-Branch
+
+* To clone a repository as a single branch, use the following command. It will clone the repository by only pulling the `develop` branch:
+
+    ```bash
+    git clone --single-branch --branch develop <repoUrl>
+    ```
+
+* To convert an already cloned repository to single-branch, edit your `.git/config` file:
+
+    ```bash
+    git config --local remote.origin.fetch refs/heads/develop:refs/remotes/origin/develop
+    ```
+
+* To convert it back to fetching all branches:
+
+    ```bash
+    git config --local remote.origin.fetch refs/heads/*:refs/remotes/origin/*
+    ```
+
+#### Why?
+
+* We usually don't care about others' branches, only ours and the `develop` branch (at least in a big project).
+
+#### Advantages
+
+* Pull and fetch operations will be much faster.
+* Avoid pulling unnecessary data.
+* Reduces the burden on the remote server.
+
+#### Disadvantages
+
+* If you want to check out a new branch that you don't have locally, you must specify it during checkout. You can do this with the following command:
+
+    ```bash
+    git checkout -b <branch_name> origin/<branch_name>
+    ```
+
+* If you don't want to type the branch name twice, you can create an alias for it:
+
+    ```bash
+    git config --global alias.workon '!f() { git checkout -b $1 origin/$1; }; f'
+    ```
+
+    After that, you can use it simply like this: `git workon <branch_name>`.
