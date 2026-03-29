@@ -32,29 +32,51 @@ Notes:
 
 ## Definitions
 
-* **Repository**: Storage for project files and history (can be local or remote)
-* **Working tree**: Local files currently checked out. Current state of the project.
-* **Staging Area** (or Index): Temprorary space for changes before committing
-* **Commit**: A snapshot of the changes
-* **HEAD**: Pointer to the current commit
+<dic class="container">
+<div class="column">
 
-![](https://git-scm.com/book/id/v2/images/lifecycle.png)
+* **Repository** - Storage for project files and history (can be local or remote)
+* **Working tree** - Local files currently checked out. Current state of the project.
+* **Staging Area** - Temporary space for changes before committing
+
+</div>
+<div class="column">
+
+![](https://miro.medium.com/v2/resize:fit:1400/1*u9ALdEDSo8oOP-ws-4zB8A.png)
+
+</div>
+</div>
 
 Notes:
 
+* **Commit** - A snapshot of the changes
+* **HEAD** - Pointer to the current commit
+
+Staging area also called as **Index**
 Alternatively the iamges from here:
 
+![](https://git-scm.com/book/id/v2/images/lifecycle.png)
 <https://kodekloud.com/blog/how-git-works/>
 <https://imgs.search.brave.com/EhxWoAuU3WVbKIgGArT_YRcruA34JUd8UTaVwUSWjM8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9iYWNr/bG9nLmNvbS9hcHAv/dGhlbWVzL2JhY2ts/b2ctY2hpbGQvYXNz/ZXRzL2ltZy9ndWlk/ZXMvZ2l0L2Jhc2lj/cy9naXRfd29ya2Zs/b3dfMDAyLnBuZw>
+<https://miro.medium.com/v2/resize:fit:1400/1*FpELw_7mZrajGkYWPg73og.png>
 
 ---
 
 ## Under the hood
 
-* **Blob**: **B**inary **L**arge **OB**ject - File content stored as binary object in Git database.
-* **Tree**: Represents a directory and its content in Git. Points to blobs and other trees.
+<dic class="container">
+<div class="column">
+
+* **Blob** (**B**inary **L**arge **OB**ject) - File content stored as binary object in Git database.
+* **Tree** - Represents a directory and its content in Git. Points to blobs and other trees.
+
+</div>
+<div class="column">
 
 ![](https://git-scm.com/book/en/v2/images/data-model-1.png)
+
+</div>
+</div>
 
 ---
 
