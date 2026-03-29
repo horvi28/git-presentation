@@ -135,8 +135,12 @@ Notes:
   * You can add a specific folder
   * Or you can add specific files
   * You can even exclude files
-* The best option is the patch mode
+* But the best is the patch mode
 * What is a hunk? It's a block of changes. I'll show you an example.
+
+Demo:
+
+* `./git_add_example.sh`
 
 ---
 
@@ -200,15 +204,13 @@ Notes:
   * The others are less commonly used, but they are listed here for reference.
 * What's more interesting is that the entire history of HEAD is stored. I'll show examples of this later.
 
-More info: <https://www.atlassian.com/git/tutorials/refs-and-the-reflog>
+More info:
+
+* <https://www.atlassian.com/git/tutorials/refs-and-the-reflog>
 
 ---
 
 ## Conflict resolution
-
-Notes:
-
-* But first let's see what is the two conflict resolution option
 
 ---
 
@@ -330,7 +332,7 @@ Let's make it a little bit interactive. I'll describe scenarios, and you can tel
 Okay, going harder.
 
 * Let's say you completely want to remove your last two commits. - You can do that with `git reset --hard`.
-* Then you realize that you still want those two commits. - You can recover with ORIG_HEAD.
+* Then you realize that you still want those two commits. - You can recover with `ORIG_HEAD`.
 * What if you mess up a rebase and want to recover, but you've already made other changes, so ORIG_HEAD can't save you?
 * Everything is messed up, and you want to have the same state as on origin.
 
@@ -342,34 +344,34 @@ Okay, going harder.
 
 Notes:
 
-* Okay, I've talked about a lot of stuff. Let's put things together.
+* Okay, I've talked about a lot of stuff. Let's put it together.
 * If you don't know "learngitbranching", it's a great tool to learn Git, as the name suggests.
 * It also visualizes what happens under the hood after our commands.
 
 Demo:
 
 ```bash
-git commit              # Okay, let's commit something
+git commit              # Let's commit something
 git branch b1           # Create a branch
 git commit              # Another commit on main
 git checkout b1
 git commit              # Make two commits there
 git commit              # Now we have changes on main that we don't have on our branch
-git checkout HEAD~2     # Let's go back because I want to create another branch (DETACHED)
-git checkout -b b2      # Create a new branch and directly check it out
+git checkout HEAD~2     # Let's go back because I want to create another branch (DETACHED HEAD)
+git checkout -b b2      # Create a new branch and directly check it out with the -b option
 git commit
 git checkout b1         # Let's go back to b1
 git merge main          # If we need that specific commit, we can merge main into our branch
 git reset --hard HEAD^  # Ah it is so ugly, we rather want to use rebase
 git rebase main         # Rebase on main
 git rebase -i main      # Change the order. Why? ...
-git commit --amend      # ...because I forgot to add something to C4
+git commit --amend      # ...because I've forgot to add something to C4
 git cherry-pick C6      # Let's say I need that commit from C6
-git revert HEAD         # But I don't really need it; I just want to test it
-git reset --hard main~3 # Oh, I messed up everything
+git revert HEAD         # But I don't really need it, I just want to test it
+git reset --hard main~3 # Oh, I messed up everything, let's go back to the beginning
 ```
 
-* As you can see, the commits still exist; there are just no pointers pointing to them.
+* As you can see, the commits still exist, there are just no pointers pointing to them.
 
 ---
 
@@ -411,15 +413,23 @@ git bisect old/new           # Alternative terms
 
 Notes:
 
+* There is a `healtcheck.sh` script in the repo, which returns true if the repo is in working state, an returns false if not. Beside that it also echo "OK" or "NOK".
+  * Under the hood it just az `exit 0` or `exit 1`.
+  * But the good thing the we can use this script to automate bisecting.
+
 Demo:
 
 * `./git_bisect_example.sh`
   * `./healthcheck.sh`
   * `git reset --hard HEAD^`
 * Bisecting
-  * `git bisect start`
-  * `git bisect start HEAD v1.0`
-  * `git bisect run healthcheck.sh`
+  * Manual
+    * Start bisect: `git bisect start`
+    * Mark bad commit: `git bisect bad HEAD`
+    * Mark good commit: `git bisect good v1.0`
+  * Do this automatically
+    * You can also directly mark the bad and good commit: `git bisect start HEAD v1.0`
+    * To run bisect automatically: `git bisect run healthcheck.sh`
 
 ---
 
@@ -443,11 +453,12 @@ Demo:
 
 Notes:
 
+* Now we have found the bug in the last example, we can fix it by using `git rebase`.
+* There is actually 3 option for that.
+
 Demo:
 
-* After fixing it with rebase, we can go back with the help of reflog:
-  * `git reflog`
-  * `git reset --hard HEAD@{2}`
+* After fixing it with rebase, we can go back with the help of reflog.
 
 More info:
 
@@ -533,7 +544,7 @@ Demo:
 * Show this in the terminal with `--dry-run`
   * `time git pull --dry-run`
   * `time git pull origin develop --dry-run`
-* Change in the config and show again: `nano .git/config`
+* Change in the config and show again: `.git/config`
 
 ---
 
