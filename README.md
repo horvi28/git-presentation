@@ -1,12 +1,18 @@
-# About the presentation
+# Git presentation
 
 It is a web-based presentation created with the help of [reveal.js](https://revealjs.com). The slides are stored in the `slides.md` file in Markdown format, which [reveal.js can render](https://revealjs.com/markdown/) into a fancy HTML slide.
 
 ## Watch the presentation
 
-To view the presentation correctly, you need to run a local web server. Simply opening the `index.html` file in a browser will not work (probably due to security issues, as not every browser allows loading local files).
+### Browser
 
-### Python
+You can check it out in your browser here: TODO
+
+### To watch it locally
+
+To view the presentation locally, you need to run a local web server. Simply opening the `index.html` file in a browser will not work (probably due to security issues, as not every browser allows loading local files).
+
+#### Python
 
 The easiest way to do this is probably by using Python:
 
@@ -16,7 +22,7 @@ python -m http.server 8000
 
 Then, open your browser and go to `http://localhost:8000`.
 
-### Visual Studio Code Live Server extension
+#### Visual Studio Code Live Server extension
 
 1. Install the Live Server extension from the VS Code marketplace.
 2. Open your project folder in VS Code.
