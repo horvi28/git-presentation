@@ -7,6 +7,7 @@
 
 Notes:
 
+* As all of you already use Git, I just want to go through some basic definitions.
 * Actually git itself is also tracked by git
 
 ---
@@ -55,7 +56,6 @@ Notes:
 
 Notes:
 
-* As all of you already use Git, I just want to go through some basic definitions.
 * The **Working directory** is where the local files are checked out. This is where you make changes.
 * The **Staging area**, also called the **Index**, is a temporary space where changes are prepared before committing.
 * The **Repository** is a storage for project files and their history, which can be either local or remote.
