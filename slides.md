@@ -468,6 +468,130 @@ These will result
 * With that we can save time for the reviewer
 * And overall communicating wtih the remote will be faster
 
+---
+
+## Git config
+
+```bash
+git config --global column.ui auto             # Show branches in column
+git config --global branch.sort -commiterdate  # Order branches by recent commit
+
+git config --global diff.colorMoved plain      # Higlight the moved lines
+
+git config --global help.autocorrect prompt    # Prompt you to run the corrected command
+```
+
+```bash
+git config --system
+git config --global
+git config --local
+git config --worktree
+```
+
+Notes:
+
+* You can put the branches into columns so more fits on the screen
+* It also makes much more sense to order the branches by recent commit date rather then alphabetical order
+* We can also separate the moved lines from the new lines
+* Btw beside `--global` there is 3 other option to set your configs.
+  * The `--local` will only apply it on the current repository.
+  * The `--global` is for your user
+  * Then there is a `--system`, system-wide config for all users
+  * And the last one is the `--worktree` is a specific one, if you have multiple worktree in oyur repository. I will not talk about that now.
+
+Demo:
+
+* Branch
+  * `git branch` or `git branch -r`
+* Diff
+  * Move random lines in a file show diff, then set the config
+* Autocorrect
+  * Mistype `git sttus`
+
+More info:
+
+* <https://blog.gitbutler.com/how-git-core-devs-configure-git/>
+
+---
+
+## Autosetup
+
+```bash
+git config --global push.autoSetupRemote true  # Will automatically setup your local branch on the remote
+```
+
+```console
+$ git push
+fatal: The current branch my-branch-name has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin my-branch-name
+```
+
+Notes:
+
+* As we have migrated to GitHub, we have to create our branches locally. Which is great, we should have been done before that as well. Why? I will tell you later.
+  * But now, every time when you create a branch and want to push it, you get a message that the branch is not exists on the remote.
+
+Demo:
+
+* Autosetup
+  * Create a branch: `git checkout -b random`
+  * Try to push it: `git push`
+
+---
+
+## More config
+
+```bash
+git config --global fetch.prune true        # Clean up branches on fetch
+git config --global fetch.pruneTags true    # Clean up tags on fetch
+git config --global pull.rebase true        # Rebase on pull by default (instead of merge)
+
+git config --global rerere.enabled true     # REuse REcorded REsolution
+git config --global rerere.autoupdate true  # Auto update the REcorded REsolution
+
+git config --global rebase.autoSquash true  # --autosquash by default
+git config --global rebase.autoStash true   # Before rebase git saves your stash then re-apply
+```
+
+Notes:
+
+* rerere
+  * It stands for the **REuse REcorded REsolution**, but what is that?
+  * If you haev to resolve the same merge conflict more times, git will remember how you have resovled that conflict and can auto-apply that.
+  * autoupdate will automatically update the records
+
+---
+
+## Alias
+
+```bash
+git config --global alias.st 'status -uno'
+git config --global alias.forcepush 'push --force-with-lease'
+
+git config --local alias.workon '!f() { git checkout -b $1 origin/$1; }; f'
+```
+
+* Only use it, when you have learnt the command
+* `!` indicates that the alias is a shell command
+
+Notes:
+
+* What other you can do with your config, create aliases
+* Aliases, they are great. But my personal recommendation would be to only use it for a command if you have already leart the underlying command. Otherwise when someone ask you to help with git, you will only remember for your aliases and not the underlying command, which the other obvisously doesn't have.
+* If speed is really matter for you, then you can create a shorter git status, which does not look for untracked files.
+* The exclamation mark `!` indicates that the command should be run as a shell command rather as a git command.
+
+Demo:
+
+* status
+  * `time git status`
+  * `time git st`
+* `git workon`
+
+---
+
 ## Want to know more?
 
 * `man git`
