@@ -300,7 +300,22 @@ Okey, going harder.
 ---
 ## Find a bug
 
-TODO: git bisect
+```bash
+git bisect start             # Start bisect
+git bisect bad HEAD          # Mark HEAD as bad
+git bisect good <commit-id>  # Mark the good commit
+
+git bisect start HEAD v1.0   # Start a bisect between HEAD and v1.0
+git bisect run test.sh       # Automate the bisecting
+
+git bisect old/new           # Alternative terms
+```
+
+Notes:
+
+TODO: Kipróbálni ezeket:
+git bisect visualize --stat
+git bisect log
 
 ---
 
