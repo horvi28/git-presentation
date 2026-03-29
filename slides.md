@@ -7,13 +7,7 @@
 
 Notes:
 
-According to the [Readme](https://github.com/git/git/blob/master/README.md):
-
-* The name "git" was given by Linus Torvalds when he wrote the very first version. He described the tool as "the stupid content tracker" and the name as (depending on your mood):
-  * random three-letter combination
-  * stupid. contemptible and despicable. simple.
-  * "global information tracker": you're in a good mood, and it actually works for you. Angels sing, and a light suddenly fills the room.
-  * "goddamn idiotic truckload of sh*t": when it breaks
+* Actually git itself is also tracked by git
 
 ---
 
@@ -36,6 +30,7 @@ According to the [Readme](https://github.com/git/git/blob/master/README.md):
 
 Notes:
 
+* First of all: git is free and open source
 * It's fast, since all operations are performed locally, and is also efficient in compressing and storing data.
 * So why git? Because you can't blame AI if you can't use it. (or not even know that it exits, as the example shows on the screenshoot)
 
@@ -60,8 +55,10 @@ Notes:
 
 Notes:
 
-* Staging area also called as **Index**
-Alternatively the iamges from here:
+* As all of you already using git, I just want to go through some basic definitions.
+* So **Working directory** is the place where the local files are checked out. This is where you make changes.
+* **Staging area** it is also called as **Index** a temporary place before you commiting the changes.
+* And **Repository** is a storage for the project files and it's history, this can be etiehr local or remote.
 
 ---
 
@@ -93,27 +90,12 @@ git init
 
 Notes:
 
-* That's it. You don't need any GitHub, Bitbucket whatever account. You just type `git init` in a folder that you want to track by git and everything is ready.
-* Why I want to emphasize this? Because tracking your side project by git is great and could save you from lost changes or recover if you mess up something.
-* And the best things that it is really simple to start using it.
+* That's it. That simple.
+* To start to using git you don't need any GitHub, Bitbucket whatever account. You just type `git init` in a folder that you want to track by git and everything is ready.
+* Why I want to emphasize this? Because tracking your side projects by git is great and could save you from lost changes or recover if you mess up something.
 * You can use a git remote later on if you would like to share your project or want to collaborate.
 * An example, I'm keeping all of my notes in markdown files and tracking it by git. Overkill? Maybe, but this way I can also keep all of my notes in sync across my devices.
-
----
-
-## Advanced git add
-
-```bash
-git add --patch / -p     # Interactive staging, you can add changes hunk by hunk
-git add .                # Add everything in the current folder
-git add dc_fw            # Add files in a specific folder
-git add *.txt            # Add every txt file
-git add --exclude=*.log  # Exclude specific files
-```
-
-Notes:
-
-* What is a hunk? It is a block of changes, I will show you in an example
+* Fun fact: This presentation is also tracked by git.
 
 ---
 
@@ -130,32 +112,31 @@ git commit -m "short message" -m "longer message to explain why I have did this"
 
 Notes:
 
-* It is building standalone, not only together with 5 other commits.
+* A good commit from my point of view an unit, changes which are logically belongs together.
+* A commit should build standalone, I mean not only together with 5 other commits. So make sure the every commit of the history result in a building software.
+* And it has a descriptive message, you can even add a commit body to have a longer description.
 * In git overall it is really hard to lost something what is alreddy commited. It will be exist in the history forever, just perhaps there is no pointer which points to it.
 
 ---
 
-## Random tips
+## Advanced git add
 
 ```bash
-git mv                           # Tells git that you actually moved a file
-
-git log --oneline                # More concise view of the commits
-git log -x <file>                # Shows the last x commit when 'file' was modified
-git log diff-filter=D -- <file>  # Shows when a file was deleted
+git add .                # Add everything in the current folder
+git add dc_fw            # Add files in a specific folder
+git add *.txt            # Add every txt file
+git add --exclude=*.log  # Exclude specific files
+git add --patch / -p     # Interactive staging, you can add changes hunk by hunk
 ```
 
 Notes:
 
-* For renaming files always use `git mv`!
-* You can get the last x commit, when a file was modified
-* And a more advanced one, to figure out in which commit a file was deleted
-
-Demo:
-
-* The difference between `mv` and `git mv`
-* `git log -4 CODEOWNERS`
-* `git log -4 index.rst` - To show that our history has been emptied :(
+* The first probably the most used, but what other options do we have.
+  * You can add a specific folder
+  * Or you can add specific files
+  * You can even exclude files
+* But the best is the patch option
+* What is a hunk? It is a block of changes, I will show you in an example.
 
 ---
 
@@ -177,6 +158,28 @@ Notes:
 * If you want to stash untracked files as well, yo can do with the `-u` option
 * You can look list your stash entries and you can look into any of the entries. You can even apply any entry not just the top.
 * Overall it is recommended to keep the stash clean and only using it short term. Everything that is needed, should be commited, pushed somwhere. If something lies too long in the stash, then it is probably not needed.
+
+---
+
+## Random tips
+
+```bash
+git mv                           # Tells git that you actually moved a file
+
+git log --oneline                # More concise view of the commits
+git log -x <file>                # Shows the last x commit when 'file' was modified
+git log diff-filter=D -- <file>  # Shows when 'file' was deleted
+```
+
+Notes:
+
+* For renaming files always use `git mv`!
+* You can get the last x commit, when a file was modified
+* And a more advanced one, to figure out in which commit a file was deleted
+
+Demo:
+
+* The difference between `mv` and `git mv`
 
 ---
 
@@ -284,6 +287,27 @@ Notes:
 
 ---
 
+## Interactive rebase
+
+* Clean up your branch before push
+* Squash commits (merge two commit into one)
+* Fixing older commits (fixup)
+
+```bash
+pick    # Use the commit as is
+reword  # Edit the commit message
+squash  # Combine with the previous commit
+fixup   # Like squash, but discard this commit's message
+edit    # Stop for editing
+drop    # Remove the commit
+```
+
+Notes:
+
+* I will show an example later
+
+---
+
 ## Demo time
 
 * [learngitbranching.js](https://learngitbranching.js.org/?NODEMO)
@@ -331,8 +355,8 @@ git reset --mixed HEAD^     # Reset the last commit, keep changes unstaged
 git reset --hard HEAD~2     # Reset the last two commit, discard changes
 git reset --hard ORIG_HEAD  # Recover with ORIG_HEAD
 
-git reflog
-git reset --hard HEAD@{2}
+git reflog                       # The whole history of HEAD
+git reset --hard HEAD@{2}        # Going back 2 entry in the reflog
 
 git reset --hard origin/develop  # Reset back to the state of develop on the remote
 ```
@@ -354,24 +378,24 @@ Okey, going harder.
 
 ---
 
-## Interactive rebase
-
-* Clean up your branch before push
-* Merge commits (squah)
-* Fixing older commits (fixup)
+## Find a bug
 
 ```bash
-pick    # Use the commit as is
-reword  # Edit the commit message
-squash  # Combine with the previous commit
-fixup   # Like squash, but discard this commit's message
-edit    # Stop for editing
-drop    # Remove the commit
+git bisect start             # Start bisect
+git bisect bad HEAD          # Mark HEAD as bad
+git bisect good <commit-id>  # Mark the good commit
+
+git bisect start HEAD v1.0   # Start a bisect between HEAD and v1.0
+git bisect run test.sh       # Automate the bisecting
+
+git bisect old/new           # Alternative terms
 ```
 
 Notes:
 
-By default, the git pull command performs a merge, but you can force it to integrate the remote branch with a rebase by passing it the --rebase option.
+Demo:
+
+* `./git_bisect_example.sh`
 
 ---
 
@@ -398,27 +422,6 @@ Notes:
 More info:
 
 * <https://blog.gitbutler.com/git-autosquash/>
-
----
-
-## Find a bug
-
-```bash
-git bisect start             # Start bisect
-git bisect bad HEAD          # Mark HEAD as bad
-git bisect good <commit-id>  # Mark the good commit
-
-git bisect start HEAD v1.0   # Start a bisect between HEAD and v1.0
-git bisect run test.sh       # Automate the bisecting
-
-git bisect old/new           # Alternative terms
-```
-
-Notes:
-
-TODO: Kipróbálni ezeket:
-git bisect visualize --stat
-git bisect log
 
 ---
 
@@ -679,5 +682,4 @@ Notes:
 
 ---
 
-## Thank you!
-
+## Thank you
