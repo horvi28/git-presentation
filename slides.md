@@ -668,3 +668,16 @@ Notes:
 * If you like examples more, you can use the `curl cheat.sh/git` command to see some cheatsheet. Actually you can use this command to any command to see some example for the usage.
 
 ---
+
+## Questions?
+
+<div style="display: flex; justify-content: center; align-items: center; height: 50vh;">
+  <video controls autoplay muted>
+    <source src="assets/tim_robinson_git.mp4" type="video/mp4">
+  </video>
+</div>
+
+---
+
+## Thank you!
+
