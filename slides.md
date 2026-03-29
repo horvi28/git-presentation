@@ -376,11 +376,12 @@ git reset --hard main~3 # Oh, I messed up everything
 ## Random tips
 
 ```bash
-git mv                           # Tells git that you actually moved a file
+git mv                            # Tells git that you actually moved a file
 
-git log --oneline                # More concise view of the commits
-git log -x <file>                # Shows the last x commits when 'file' was modified
-git log diff-filter=D -- <file>  # Shows when 'file' was deleted
+git log --oneline                 # More concise view of the commits
+git log -1 <file>                 # Shows the last commit when 'file' was modified
+git log --diff-filter=D -- <file>   # Shows when 'file' was deleted
+git show --name-only --pretty=""  # Shows the modified files' names only
 ```
 
 Notes:
@@ -413,6 +414,12 @@ Notes:
 Demo:
 
 * `./git_bisect_example.sh`
+  * `./healthcheck.sh`
+  * `git reset --hard HEAD^`
+* Bisecting
+  * `git bisect start`
+  * `git bisect start HEAD v1.0`
+  * `git bisect run healthcheck.sh`
 
 ---
 
@@ -435,6 +442,12 @@ Demo:
 * Option 3: Rebase with edit mode
 
 Notes:
+
+Demo:
+
+* After fixing it with rebase, we can go back with the help of reflog:
+  * `git reflog`
+  * `git reset --hard HEAD@{2}`
 
 More info:
 
@@ -650,6 +663,7 @@ Notes:
 ```bash
 git config --global alias.st 'status -uno'
 git config --global alias.forcepush 'push --force-with-lease'
+git config --global alias.adog 'log --all --decorate --oneline --graph'
 
 git config --local alias.workon '!f() { git checkout -b $1 origin/$1; }; f'
 ```

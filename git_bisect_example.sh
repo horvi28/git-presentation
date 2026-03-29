@@ -25,7 +25,7 @@ echo ""
 cat <<EOL > healthcheck.sh
 #!/bin/bash
 
-echo "Healthcheck: OK"
+echo -e "\nHealthcheck: OK"
 exit 0
 EOL
 
@@ -55,7 +55,8 @@ echo ""
 cat <<EOL > healthcheck.sh
 #!/bin/bash
 
-echo "Healthcheck: NOK"
+# Let's introduce a bug
+echo -e "\nHealthcheck: NOK"
 exit 1
 EOL
 
@@ -74,8 +75,14 @@ git add file2.txt
 git commit -m "Add content to file2.txt"
 echo -e "\n\n"
 
+## Easter egg!
+# Delete healtcheck.sh
+git rm healthcheck.sh
+git commit -m "Haha, I have deleted healtcheck.sh because I'm evil."
+
 ## Final words
 echo -e "\033[1;34m[INFO]\033[0m Repository is ready for bisecting!"
+echo -e "You can test if the repository in a working state with \033[1;32m./healthcheck.sh\033[0m"
 echo -e "To start bisecting, run: \033[1;32mgit bisect start\033[0m"
 echo -e "Then, mark the current commit as bad: \033[1;32mgit bisect bad\033[0m"
 echo -e "We know the v1.0 was a good commit, so let's mark it as good: \033[1;32mgit bisect good v1.0\033[0m" # Btw: To find the very first commit can be found by git rev-list --max-parents=0 HEAD
