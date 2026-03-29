@@ -51,7 +51,56 @@ Alternatively the iamges from here:
 
 ## Under the hood
 
-* **Blob**: **B**inary **L**arge **OB**ject - File content stored as binary object in Git database
-* **Tree**: Represents a directory and its content in Git. Points to blobs and other trees
+* **Blob**: **B**inary **L**arge **OB**ject - File content stored as binary object in Git database.
+* **Tree**: Represents a directory and its content in Git. Points to blobs and other trees.
 
 ![](https://git-scm.com/book/en/v2/images/data-model-1.png)
+
+---
+
+## Advanced git add
+
+```shell
+git add -p
+git add dc_fw*
+git add *.txt
+git add --exclude=*.log
+```
+
+Notes:
+
+* `-p` stand for `--patch` - Interactive staging, you can add changes hunk by hunk
+* Hunk: Block of changes in a file diff
+
+TODO: Ezekhez valamiért nincs rendes bash highlight
+<https://github.com/highlightjs/highlight.js/issues/1926>
+
+---
+
+## Reset things
+
+```bash
+git rm --cached <filename> # Unstage a file
+git rm --cached -r .       # Unstage everything in the current folder
+git reset --mixed
+git restore
+```
+
+---
+
+### Stash like a pro
+
+```bash
+git stash save "message"
+git stash list
+git stash show
+git stash show -p stash@{2} or git stash show -p 2
+```
+
+---
+## Want to know more?
+
+* `man git`
+* `man gittutorial`
+* `man giteveryday`
+* <https://git-scm.com/book/id/v2>
