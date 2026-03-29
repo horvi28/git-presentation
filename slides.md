@@ -121,7 +121,7 @@ TODO: Kipróbálni a git add -e -t
 
 * Changes which are logically belongs together
 * Building
-* Meaningful commit message
+* Descriptive commit message
   * You can also use longer description
 
 ```bash
@@ -132,6 +132,30 @@ Notes:
 
 * It is building standalone, not only together with 5 other commits.
 * In git overall it is really hard to lost something what is alreddy commited. It will be exist in the history forever, just perhaps there is no pointer which points to it.
+
+---
+
+## Random tips
+
+```bash
+git mv   # Tells git that you actually moved a file
+
+git log --oneline                # More concise view of the commits
+git log -x <file>                # Shows the last x commit when 'file' was modified
+git log diff-filter=D -- <file>  # Shows when a file was deleted
+```
+
+Notes:
+
+* For renaming files always use `git mv`!
+* You can get the last x commit, when a file was modified
+* And a more advanced one, to figure out in which commit a file was deleted
+
+Demo:
+
+* The difference between `mv` and `git mv`
+* `git log -4 CODEOWNERS`
+* `git log -4 index.rst` - To show that our history has been emptied :(
 
 ---
 
@@ -302,8 +326,8 @@ Okey, going harder.
 ## Interactive rebase
 
 * Clean up your branch before push
-* Merge commits
-* Fixing older commits
+* Merge commits (squah)
+* Fixing older commits (fixup)
 
 ```bash
 pick    # Use the commit as is
@@ -337,6 +361,12 @@ By default, the git pull command performs a merge, but you can force it to integ
   ```
 
 * Option 3: Rebase with edit mode
+
+Notes:
+
+More info:
+
+* <https://blog.gitbutler.com/git-autosquash/>
 
 ---
 
@@ -597,4 +627,13 @@ Demo:
 * `man git`
 * `man gittutorial`
 * `man giteveryday`
+* `curl cheat.sh/git`
+* <https://learngitbranching.js.org/>
 * <https://git-scm.com/book/id/v2>
+* <https://speakerdeck.com/schacon/so-you-think-you-know-git>
+
+Notes:
+
+* If you like examples more, you can use the `curl cheat.sh/git` command to see some cheatsheet. Actually you can use this command to any command to see some example for the usage.
+
+---
