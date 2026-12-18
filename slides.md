@@ -123,7 +123,7 @@ Notes:
 
 ```bash
 git add .                # Add everything in the current folder
-git add dc_fw            # Add files in a specific folder
+git add src              # Add files in a specific folder
 git add *.txt            # Add all `.txt` files
 git add --exclude=*.log  # Exclude specific files
 git add --patch / -p     # Interactive staging, you can add changes hunk by hunk
@@ -509,19 +509,28 @@ More info:
 
 ## Comparison
 
-| Clone method           |   Size    |  Time   |
-| :--------------------- | :-------: | :-----: |
-| Full repo              |  3.9 GiB  | 13m 25s |
-| `--depth 1`            | 59.1 MiB  | 0m 54s  |
-| `--shallow-submodules` |  3.9 GiB  | 10m 12s |
-| `--single-branch`      | 2.59 GiB  | 7m 58s  |
-| `--filter=blob:none`   | 448.4 MiB | 2m 23s  |
+| Clone method                     | Objects | Deltas  | Files | Sub objects | Sub deltas | Sub files |   Size    |  Time  |
+| :------------------------------- | :-----: | :-----: | :---: | :---------: | :--------: | :-------: | :-------: | :----: |
+| Full repo                        | 572'410 | 403'778 | 5'331 |    4'164    |   2'044    |   1'111   | 367.7 MiB | 0m 51s |
+| `--depth 1`                      | 11'456  |  4'042  | 5'331 |    4'156    |   2'042    |   1'111   | 146.5 MiB | 0m 17s |
+| `--shallow-submodules`           | 572'410 | 403'778 | 5'331 |    2'140    |    776     |   1'111   | 340.0 MiB | 0m 47s |
+| `--single-branch`                | 548'260 | 386'880 | 5'331 |    4'156    |   2'042    |   1'111   | 351.4 MiB | 0m 52s |
+| `--filter=blob:none`             | 328'284 | 201'064 | 5'331 |    4'164    |   2'044    |   1'111   | 192.1 MiB | 0m 24s |
+| `--filter=tree:0`                | 41'936  |   750   | 5'331 |    4'164    |   2'044    |   1'111   | 163.5 MiB | 0m 25s |
+| `--depth 1 --shallow-submodules` | 11'456  |  4'042  | 5'331 |    2'080    |    748     |   1'111   | 118.7 MiB | 0m 19s |
+<!-- .element: class="compact-table" -->
+
+<small>[apache/arrow](https://github.com/apache/arrow), `main` at `87eb47e`, cloned with `--recurse-submodules`</small>
 
 Notes:
 
-* I made some statistics with the checkout time and size.
-* I used the old OD repository on Bitbucket because it has a quite big history compared to the new repository on GitHub.
-* You can see that the fastest option is `depth 1`, where we don't download any history information. This means that the biggest proportion in a repository is the history compared to the actual text files.
+* I made some statistics with the clone time and size.
+* I used the public Apache Arrow repository, because it has a big history and also submodules. You can reproduce the numbers with `scripts/clone_benchmark.sh`.
+* You can see that the fastest option is `--depth 1`, where we don't download any history information. This means that the biggest proportion in a repository is the history compared to the actual text files.
+* The `--filter` options are a good middle way: you keep the full history, but the clone is about twice as fast.
+* The submodules are still cloned with their full history, unless you also use `--shallow-submodules`. That is why the combination is the smallest.
+* `--single-branch` hardly helps here, because the repository has only a few long-lived branches. It matters more in repositories with many branches.
+* These are single measurements, so the times can differ a bit on every run.
 
 ---
 
@@ -574,8 +583,8 @@ Notes:
   * You can even clean up your history with interactive rebase.
   * Remote is not for backup, the commits themselves are a backup.
 * Moreover, you can already test a lot of things locally before pushing.
-* Only open a PR when your feature is really ready, so it is building, you have tested against unit tests, and so on. If there are things that you can't test locally, but you know that your PR could have an effect on e.g. cloe, then you can run a parametrized job. And open a PR only after that.
-  * If someone wants to start reviewing your code already -> DRAFT PR.
+* Only open a PR when your feature is really ready, so it is building, you have tested against unit tests, and so on. If there are things that you can't test locally, but you know that your PR could have an effect on something more heavy to run locally, then you can run a parametrized job. And open a PR only after that.
+  * If someone wants to start reviewing your code already, while you still working or testing -> DRAFT PR.
 
 These will result in:
 

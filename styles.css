@@ -7,3 +7,12 @@
     justify-content: center;
     align-items: center;
 }
+/* Squeeze wide tables, e.g. the clone comparison */
+.reveal table.compact-table {
+    font-size: 0.55em;
+}
+
+.reveal table.compact-table th,
+.reveal table.compact-table td {
+    padding: 0.2em 0.5em;
+}
