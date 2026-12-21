@@ -31,6 +31,18 @@ Then, open your browser and go to `http://localhost:8000`.
 This will start a local server and open your presentation in the browser.
 It is also updated automatically on save.
 
+### Speaker notes
+
+For the slides most of the explanations are in the speaker notes. To read them:
+
+1. Open the presentation and press `S`.
+2. The speaker view opens in a new window with the notes of the current slide, the next slide and a timer.
+3. Keep navigating in either window, the other one follows.
+
+Some slides also have a "Demo" part in their notes, with the commands I showed live.
+
+Press `?` to see all keyboard shortcuts.
+
 ## Exercises
 
 * Since the presentation itself is a repository, you can directly try out the commands in the presentation.
@@ -193,4 +205,4 @@ More on the topic:
 
 ## License
 
-The slides and scripts are licensed under the [MIT License](LICENSE). The images and the video in the `assets` folder and the linked images belong to their respective owners.
+The slides and scripts are licensed under the [MIT License](LICENSE). The screenshot and the video in the `assets` folder and the linked images belong to their respective owners.

@@ -1,3 +1,11 @@
+## Unlocking the Power of Git
+
+Horváth Zsolt
+
+<small>Press <kbd>S</kbd> to open the speaker notes, most of the explanations are there</small>
+
+---
+
 ## What is git?
 
 * "Git is a fast, scalable, distributed revision control system"
@@ -738,7 +746,7 @@ Notes:
 Demo:
 
 * Autosetup
-  * Create a branch: `git switch -c random`
+  * Create a branch: `git switch -c random-branch`
   * Try to push it: `git push`
 
 ---
