@@ -26,7 +26,7 @@ Notes:
 <div class="column">
 
 * Free and open source
-* Fast, performs all operations locally
+* Fast, performs most operations locally
 * Efficient in compressing and storing data
 
 </div>
@@ -40,7 +40,7 @@ Notes:
 Notes:
 
 * First of all, Git is free and open source.
-* It's fast because all operations are performed locally, and it is efficient in compressing and storing data.
+* It's fast because most operations are performed locally, only pushing, pulling, fetching and cloning need the network. And it is efficient in compressing and storing data.
 * So why Git? Because you can't blame AI if you lose your code and can't recover it.
 
 ---
@@ -75,7 +75,7 @@ Notes:
 <div class="container">
 <div class="column">
 
-* **Blob** (**B**inary **L**arge **OB**ject) - The content of a file
+* **Blob** - The content of a file
 * **Tree** - A directory: points to blobs and other trees, with their names
 * **Commit** - A snapshot: points to a tree and its parent commit(s), with the author and message
 * **Branch** - Just a pointer to a commit
@@ -140,7 +140,7 @@ Notes:
 * A good commit is a unit of changes that logically belong together.
 * A commit should build independently, meaning it should not only build together with the next 5 commits. So make sure that every commit in the history results in software that builds.
 * It should have a descriptive message, and you can also include a longer description in the commit body.
-* In Git, it's hard to lose something that's already committed. It will exist in the history forever, even if there's no pointer to it.
+* In Git, it's hard to lose something that's already committed. Even if there's no pointer to it anymore, it stays in the repository for a while (by default at least 30 days), so you can still get it back with the reflog.
 
 ---
 
@@ -149,7 +149,7 @@ Notes:
 ```bash
 git add .                # Add everything in the current folder
 git add src              # Add files in a specific folder
-git add *.txt            # Add all `.txt` files
+git add '*.txt'          # Add all `.txt` files, also in subfolders
 git add . ':!*.log'      # Add everything except `.log` files
 git add --patch / -p     # Interactive staging, you can add changes hunk by hunk
 ```
@@ -236,7 +236,7 @@ Notes:
 * Besides HEAD, there are other pointers:
   * **ORIG_HEAD** is the most important. Before drastic changes (like rebase, merge, or reset), Git creates a backup of HEAD so you can recover from any changes.
   * The others are less commonly used, but they are listed here for reference.
-* What's more interesting is that the entire history of HEAD is stored. That is the `git reflog`. I'll show examples of this later.
+* What's more interesting is that the history of HEAD is stored too, by default for 90 days. That is the `git reflog`. I'll show examples of this later.
 
 More info:
 
@@ -252,7 +252,7 @@ Merge or rebase?
 
 ## Merge
 
-* Creates a special merge commit, which has two parents
+* Creates a special merge commit, which has two parents (unless it can fast-forward)
 * Does not overwrite the history, but can lead to a messy history
 
 ```mermaid
@@ -368,7 +368,7 @@ git reset --hard ORIG_HEAD   # Recover with ORIG_HEAD
 <!-- .element: class="fragment" -->
 
 ```bash
-git reflog                   # Stores the whole history of HEAD
+git reflog                   # Shows the history of HEAD
 git reset --hard HEAD@{2}    # Go back 2 entries in the reflog
 ```
 <!-- .element: class="fragment" -->
@@ -562,7 +562,7 @@ git clone --depth 1 <repo-url>  # If you don't care about the history, just want
 git fetch --unshallow           # Unshallow a clone later
 
 git clone --recurse-submodules --shallow-submodules <repo-url>  # Clone with shallow submodules
-git submodule update --init --recursive --recommend-shallow     # Update with shallow submodules
+git submodule update --init --recursive --depth 1               # Update with shallow submodules
 
 git clone --single-branch --branch main <repo-url>  # Focus on a specific branch
 
@@ -576,7 +576,8 @@ Notes:
 * `--shallow-submodules` - Will clone only the latest commit in the submodules, so like `depth 1` for the submodules. You can also use this when updating the submodules.
 * `--single-branch` - Useful for working on a specific branch without fetching others.
 * `--filter=blob:none` - Ideal when file contents are not immediately needed. However, it makes `git blame` slower, as the history is pulled at that time, not during cloning.
-* For really big repositories, Git also ships with `scalar`. `scalar clone <repo-url>` sets up a blobless clone, a file system monitor and background maintenance in one go. In an existing repository, `git maintenance start` does the background maintenance part.
+* For really big repositories, Git also ships with `scalar`. `scalar clone <repo-url>` sets up a blobless clone, a file system monitor and background maintenance in one go. Careful: it also sets up a sparse checkout, so at first you only get the files in the top-level directory. Use `git sparse-checkout set <dir>` to get more, or `scalar clone --full-clone` to get everything.
+* In an existing repository, `git maintenance start` does the background maintenance part.
 
 More info:
 
@@ -606,7 +607,7 @@ Notes:
 * You can see that the fastest option is `--depth 1`, where we don't download any history information. This means that the history takes up a much bigger part of a repository than the current files.
 * The `--filter` options are a good middle way: you keep the full history, but the clone is about twice as fast.
 * The submodules are still cloned with their full history, unless you also use `--shallow-submodules`. That is why the combination is the smallest.
-* `--single-branch` hardly helps here, because the repository has only a few long-lived branches. It matters more in repositories with many branches.
+* `--single-branch` hardly helps here. The repository has 162 branches, but most of them share their history with `main`, so there is not much extra to download. It matters more when the other branches have a lot of their own commits.
 * These are single measurements, so the times can differ a bit on every run.
 
 ---
@@ -665,7 +666,7 @@ Notes:
 * Why? Because others will download your branch the next time they fetch or pull, and actually no one cares about your new empty branch.
 * Only push your branch if you want to share the changes with someone or have already finished your task and want to open a PR.
   * You can even clean up your history with interactive rebase.
-  * Remote is not for backup, the commits themselves are a backup.
+  * Remote is not for backup, the commits themselves already protect you from your own mistakes.
 * Moreover, you can already test a lot of things locally before pushing.
 * Only open a PR when your feature is really ready, so it builds, it passes the unit tests, and so on. If there are things that you can't test locally, but you know that your PR could have an effect on something that is too heavy to run locally, then you can run a parametrized job. And open a PR only after that.
   * If someone wants to start reviewing your code already, while you are still working or testing -> DRAFT PR.
@@ -759,20 +760,21 @@ git config --global fetch.pruneTags true       # Clean up tags on fetch
 git config --global pull.rebase true           # Rebase on pull by default (instead of merge)
 
 git config --global rerere.enabled true        # REuse REcorded REsolution
-git config --global rerere.autoupdate true     # Auto-update the REcorded REsolution
+git config --global rerere.autoupdate true     # Stage the file after it was resolved with rerere
 git config --global merge.conflictStyle zdiff3 # Show the original version in conflicts too
 
 git config --global rebase.autoSquash true     # --autosquash by default
-git config --global rebase.autoStash true      # Before rebase, git saves your stash and then re-applies it
+git config --global rebase.autoStash true      # Stash your local changes before rebase, re-apply them after
 git config --global rebase.updateRefs true     # Stacked branches move along when you rebase
 ```
 
 Notes:
 
+* `fetch.pruneTags` also deletes your local tags that don't exist on the remote, so push your tags before fetching.
 * rerere
   * It stands for **REuse REcorded REsolution**. But what is that?
   * If you have to resolve the same merge conflict multiple times, Git will remember how you resolved that conflict and can auto-apply it.
-  * `autoupdate` will automatically update the records.
+  * With `autoupdate`, the file resolved by rerere is also staged, so you don't have to `git add` it. You should still check the result.
 * zdiff3
   * By default, a conflict only shows the two conflicting versions. With `zdiff3`, you also see the original version in the middle (after the `|||||||` line), so you know who changed what.
 * updateRefs
@@ -809,16 +811,16 @@ Demo:
 
 * status
   * `time git status`
-  * `time git st`
+  * `time git status -uno`
 * `git workon`
 
 ---
 
 ## Want to know more?
 
-* `man git`
-* `man gittutorial`
-* `man giteveryday`
+* `git help git`
+* `git help tutorial`
+* `git help everyday`
 * `curl cheat.sh/git`
 * <https://learngitbranching.js.org/>
 * <https://git-scm.com/book/en/v2>

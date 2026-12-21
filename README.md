@@ -10,7 +10,7 @@ You can view it in your browser here: <https://horvi28.github.io/git_presentatio
 
 ### To watch it locally
 
-To view the presentation locally, you need to run a local web server. Simply opening the `index.html` file in a browser will not work (probably due to security restrictions, as not every browser allows loading local files).
+To view the presentation locally, you need to run a local web server. Simply opening the `index.html` file in a browser will not work, because the slides are loaded from the `slides.md` file, and browsers block this for local files (`file://`) for security reasons.
 
 #### Python
 
@@ -41,7 +41,7 @@ For the slides most of the explanations are in the speaker notes. To read them:
 
 Some slides also have a "Demo" part in their notes, with the commands I showed live.
 
-Press `?` to see all keyboard shortcuts.
+Press `F1` to see all keyboard shortcuts.
 
 ## Exercises
 
@@ -160,7 +160,7 @@ Here are some recommended settings that you can add to your global Git config (`
     rebase = true             # Rebase on pull by default (instead of merge)
 [diff]
     algorithm = histogram     # Use the histogram algorithm for better diff results
-    colorMoved = plain        # Highlight moved lines in the diff view with different colors
+    colorMoved = plain        # Highlight moved lines in the diff view in a different color
     colorMovedWS = allow-indentation-change # Re-indented lines are also shown as moved
     mnemonicPrefix = true     # Uses more descriptive prefixes in diffs
     renames = copies          # Detect renames and copies in diffs
@@ -175,14 +175,14 @@ Here are some recommended settings that you can add to your global Git config (`
     pruneTags = true          # Clean up tags on fetch. Note: It also deletes local tags that don't exist on the remote!
 [rerere]
     enabled = true            # REuse REcorded REsolution
-    autoupdate = true         # Auto-update the REcorded REsolution
+    autoupdate = true         # Stage the file after it was resolved with rerere
 [rebase]
     autoSquash = true         # Enable `rebase --autosquash` by default
-    autoStash = true          # Before rebase, Git saves your stash and then re-applies it
+    autoStash = true          # Stash your local changes before rebase, re-apply them after
     updateRefs = true         # When rebasing stacked branches, the branches in between move along too
 [core]
     untrackedCache = true     # Cache the untracked files, so `git status` doesn't have to scan every directory again
-    fsmonitor = true          # Watch file changes in the background for a faster `git status` (built-in on Windows and macOS only)
+    fsmonitor = true          # Watch file changes in the background for a faster `git status`
 
 ### If you use submodules
 [status]
