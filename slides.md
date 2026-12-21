@@ -345,25 +345,34 @@ Okay, going harder.
 
 [learngitbranching.js](https://learngitbranching.js.org/?NODEMO)
 
+```bash
+git commit                  # Let's commit something
+git branch b1               # Create a branch
+git commit                  # Another commit on main
+git switch b1
+git commit                  # Make two commits there
+git commit                  # Now we have changes on main that we don't have on our branch
+git switch --detach HEAD~2  # Let's go back because I want to create another branch (DETACHED HEAD)
+git switch -c b2            # Create a new branch and directly switch to it with the -c option
+git commit
+git switch b1               # Let's go back to b1
+```
+
 Notes:
 
 * Okay, I've talked about a lot of stuff. Let's put it together.
 * If you don't know "learngitbranching", it's a great tool to learn Git, as the name suggests.
 * It also visualizes what happens under the hood after our commands.
+* I use `git switch` here instead of `git checkout`. `git checkout` still works, but it does two different jobs: switching branches and restoring files. Since Git 2.23, `git switch` and `git restore` split these up.
+* `git switch` doesn't leave you on a detached HEAD by accident, you have to ask for it with `--detach`.
 
-Demo:
+---
+
+## Demo time
+
+[learngitbranching.js](https://learngitbranching.js.org/?NODEMO)
 
 ```bash
-git commit              # Let's commit something
-git branch b1           # Create a branch
-git commit              # Another commit on main
-git checkout b1
-git commit              # Make two commits there
-git commit              # Now we have changes on main that we don't have on our branch
-git checkout HEAD~2     # Let's go back because I want to create another branch (DETACHED HEAD)
-git checkout -b b2      # Create a new branch and directly check it out with the -b option
-git commit
-git checkout b1         # Let's go back to b1
 git merge main          # If we need that specific commit, we can merge main into our branch
 git reset --hard HEAD^  # Ah, it is so ugly, we would rather use rebase
 git rebase main         # Rebase on main
@@ -373,6 +382,8 @@ git cherry-pick C6      # Let's say I need that commit from C6
 git revert HEAD         # But I don't really need it, I just want to test it
 git reset --hard main~3 # Oh, I messed up everything, let's go back to the beginning
 ```
+
+Notes:
 
 * As you can see, the commits still exist, there are just no pointers pointing to them.
 
@@ -541,10 +552,10 @@ Notes:
 # Only main is fetched, now and in the future
 git clone --single-branch --branch main <repo-url>
 
-# To work on another branch: fetch it, add it to the fetch config, then check it out
+# To work on another branch: fetch it, add it to the fetch config, then switch to it
 git fetch origin my-fancy-branch:refs/remotes/origin/my-fancy-branch
 git remote set-branches --add origin my-fancy-branch
-git checkout my-fancy-branch
+git switch my-fancy-branch
 
 # Back to a normal clone that fetches all branches
 git remote set-branches origin '*'
@@ -561,7 +572,7 @@ Notes:
 
 * As usual, everybody works on their own branch, we don't care about others' branches, only ours and main. So why fetch and pull them?
 * Okay, but what does single branch exactly mean? We can either specify a branch of interest at cloning or change it later in the gitconfig.
-* The downside is that if we want to check out a branch that only exists on the remote, we first have to tell git about it. Fetch the branch, add it with `git remote set-branches --add`, then a simple `git checkout` works and the branch tracks the remote one.
+* The downside is that if we want to check out a branch that only exists on the remote, we first have to tell git about it. Fetch the branch, add it with `git remote set-branches --add`, then a simple `git switch` works and the branch tracks the remote one.
 * If you change your mind, `git remote set-branches origin '*'` turns it back into a normal clone, and the next `git fetch` downloads all branches.
 * The gain depends on how many branches the repository has and how long ago your last fetch was.
 
@@ -701,7 +712,7 @@ git config --global alias.adog 'log --all --decorate --oneline --graph'
 
 git config --local alias.workon '!f() { git fetch origin $1:refs/remotes/origin/$1 &&
                                         git remote set-branches --add origin $1 &&
-                                        git checkout $1; }; f'
+                                        git switch $1; }; f'
 ```
 
 * Use it only when you have already learned the commands
@@ -712,7 +723,7 @@ Notes:
 * What else can you do with your config? Of course create aliases.
 * Aliases are great. But my personal recommendation is to only use them for commands you have already learned. Otherwise, when someone asks you to help with Git, you will only remember your aliases and not the underlying command, which the other person obviously doesn't have.
 * If you are a really busy developer and speed really matters to you, you can create a shorter git status that doesn't look for untracked files.
-* The `workon` alias is a longer example. It does the steps from the single-branch slide in one go: fetches the branch, adds it to the fetch configuration and checks it out.
+* The `workon` alias is a longer example. It does the steps from the single-branch slide in one go: fetches the branch, adds it to the fetch configuration and switches to it.
 * The exclamation mark `!` indicates that the command should be run as a shell command rather than a Git command.
 * Personally, I don't use aliases, because I wanted to learn the commands.
 

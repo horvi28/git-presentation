@@ -102,12 +102,12 @@ The `scripts/clone_benchmark.sh` script measures how the different `git clone` o
 
 #### Disadvantages
 
-* A single-branch clone doesn't know the other remote branches, so `git checkout <branch_name>` will fail. If you want to work on another branch, fetch it, add it to the fetch configuration, then check it out:
+* A single-branch clone doesn't know the other remote branches, so `git switch <branch_name>` will fail. If you want to work on another branch, fetch it, add it to the fetch configuration, then switch to it:
 
     ```bash
     git fetch origin <branch_name>:refs/remotes/origin/<branch_name>
     git remote set-branches --add origin <branch_name>
-    git checkout <branch_name>
+    git switch <branch_name>
     ```
 
     After this, the local branch tracks the remote one, so a plain `git pull` and `git push` work as usual.
@@ -115,7 +115,7 @@ The `scripts/clone_benchmark.sh` script measures how the different `git clone` o
 * To do these steps with one command, you can create an alias for it:
 
     ```bash
-    git config --global alias.workon '!f() { git fetch origin $1:refs/remotes/origin/$1 && git remote set-branches --add origin $1 && git checkout $1; }; f'
+    git config --global alias.workon '!f() { git fetch origin $1:refs/remotes/origin/$1 && git remote set-branches --add origin $1 && git switch $1; }; f'
     ```
 
     After that, you can use it simply like this: `git workon <branch_name>`.
@@ -161,7 +161,7 @@ Here are some recommended settings that you can add to your global Git config (`
 ### Aliases (Optional)
 [alias]
     adog = log --all --decorate --oneline --graph
-    workon = "!f() { git fetch origin $1:refs/remotes/origin/$1 && git remote set-branches --add origin $1 && git checkout $1; }; f"
+    workon = "!f() { git fetch origin $1:refs/remotes/origin/$1 && git remote set-branches --add origin $1 && git switch $1; }; f"
 ```
 
 More on the topic:
