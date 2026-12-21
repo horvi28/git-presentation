@@ -660,8 +660,10 @@ These will result in:
 git config --global column.ui auto             # Show branches in columns
 git config --global branch.sort -committerdate # Order branches by recent commit
 
+git config --global diff.algorithm histogram   # Better diff results
 git config --global diff.colorMoved plain      # Highlight moved lines
 
+git config --global commit.verbose true        # Show the diff in the commit message editor
 git config --global help.autocorrect prompt    # Prompt you to run the corrected command
 ```
 
@@ -677,6 +679,8 @@ Notes:
 * You can put the branches into columns so more fits on the screen.
 * It also makes much more sense to order the branches by recent commit date rather than alphabetical order.
 * We can also separate the moved lines from the new lines.
+* With `commit.verbose`, you see the diff in the editor while you write the commit message, so you know what you are actually committing. It is not part of the message.
+* All the settings I recommend, with comments, are in the README of this presentation's repository.
 * Besides `--global`, there are three other options to set your configs:
   * The `--local` option applies only to the current repository.
   * The `--global` option is for your user.
@@ -725,15 +729,17 @@ Demo:
 ## More config
 
 ```bash
-git config --global fetch.prune true        # Clean up branches on fetch
-git config --global fetch.pruneTags true    # Clean up tags on fetch
-git config --global pull.rebase true        # Rebase on pull by default (instead of merge)
+git config --global fetch.prune true           # Clean up branches on fetch
+git config --global fetch.pruneTags true       # Clean up tags on fetch
+git config --global pull.rebase true           # Rebase on pull by default (instead of merge)
 
-git config --global rerere.enabled true     # REuse REcorded REsolution
-git config --global rerere.autoupdate true  # Auto-update the REcorded REsolution
+git config --global rerere.enabled true        # REuse REcorded REsolution
+git config --global rerere.autoupdate true     # Auto-update the REcorded REsolution
+git config --global merge.conflictStyle zdiff3 # Show the original version in conflicts too
 
-git config --global rebase.autoSquash true  # --autosquash by default
-git config --global rebase.autoStash true   # Before rebase, git saves your stash and then re-applies it
+git config --global rebase.autoSquash true     # --autosquash by default
+git config --global rebase.autoStash true      # Before rebase, git saves your stash and then re-applies it
+git config --global rebase.updateRefs true     # Stacked branches move along when you rebase
 ```
 
 Notes:
@@ -742,13 +748,17 @@ Notes:
   * It stands for **REuse REcorded REsolution**. But what is that?
   * If you have to resolve the same merge conflict multiple times, Git will remember how you resolved that conflict and can auto-apply it.
   * `autoupdate` will automatically update the records.
+* zdiff3
+  * By default, a conflict only shows the two conflicting versions. With `zdiff3`, you also see the original version in the middle (after the `|||||||` line), so you know who changed what.
+* updateRefs
+  * If you have stacked branches (a branch based on another feature branch) and you rebase the top one, the branches in between are moved along too. Without it, you would have to rebase them one by one.
 
 ---
 
 ## Alias
 
 ```bash
-git config --global alias.st 'status -uno'
+git config --global alias.st 'status -sb'
 git config --global alias.forcepush 'push --force-with-lease --force-if-includes'
 git config --global alias.adog 'log --all --decorate --oneline --graph'
 
@@ -764,8 +774,8 @@ Notes:
 
 * What else can you do with your config? Of course create aliases.
 * Aliases are great. But my personal recommendation is to only use them for commands you have already learned. Otherwise, when someone asks you to help with Git, you will only remember your aliases and not the underlying command, which the other person obviously doesn't have.
-* If you are a really busy developer and speed really matters to you, you can create a shorter git status that doesn't look for untracked files.
-  * A better way to speed up `git status` in big repositories: `git config core.fsmonitor true` and `git config core.untrackedCache true`. Git then watches the file changes in the background, and still shows the untracked files.
+* `git st` gives a short status, with the branch and how many commits it is ahead or behind the remote.
+* If `git status` is slow in a big repository, set `core.fsmonitor` and `core.untrackedCache` to `true`. Git then watches the file changes in the background, and still shows the untracked files.
 * The `workon` alias is a longer example. It does the steps from the single-branch slide in one go: fetches the branch, adds it to the fetch configuration and switches to it.
 * The exclamation mark `!` indicates that the command should be run as a shell command rather than a Git command.
 * Personally, I don't use aliases, because I wanted to learn the commands.
