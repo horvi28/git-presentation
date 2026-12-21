@@ -219,7 +219,9 @@ More info:
 
 ---
 
-## Conflict resolution
+## Integrating changes
+
+Merge or rebase?
 
 ---
 
@@ -273,6 +275,26 @@ Notes:
   * If you do, push your changes with `git push --force-with-lease --force-if-includes`
   * `--force-with-lease` only overwrites the remote branch if it is still where you last saw it. But if something fetched in the meantime (for example your IDE in the background), your remote-tracking branch is updated and the check passes, even though you have never seen those changes.
   * `--force-if-includes` (since Git 2.30) closes this gap: it only allows the push if the remote changes are already part of your branch.
+
+---
+
+## Conflict resolution
+
+```bash
+git restore --ours <file>    # Take our version of the file
+git restore --theirs <file>  # Take their version of the file
+git mergetool                # Resolve the conflicts in a merge tool
+
+git merge --abort            # Give up and go back to the state before the merge
+git rebase --abort           # Same for rebase
+```
+
+Notes:
+
+* With `--ours` and `--theirs`, you can take one side of the conflict for the whole file.
+  * Careful: during a rebase, they are swapped! "Ours" is the branch you rebase onto, and "theirs" is your own commit. The rebase replays your commits on top of the other branch, so from git's point of view, that branch is "ours".
+* `git mergetool` opens the conflicting files one by one in a merge tool, you can set yours with the `merge.tool` config.
+* If it gets messy, you can always abort and start again.
 
 ---
 
