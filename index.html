@@ -6,12 +6,12 @@
     <title>Git</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/black.css">
     <link rel="stylesheet" href="styles.css">
 
     <!-- Theme used for syntax highlighted code -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/styles/atom-one-dark.min.css">
 </head>
 
 <body>
@@ -20,18 +20,12 @@
             <section data-markdown="slides.md"></section>
         </div>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/markdown/markdown.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/notes/notes.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.4.1/plugin/mermaid/mermaid.js"></script>
-
-    <!-- Highlight.js, de ezek lehet nem is kellenek -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/languages/bash.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/languages/shell.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.15.0/plugin/mermaid/mermaid.js"></script>
     <script>
-
-        // Valamiert a gitGraph beallitasok nem mukodnek
         // Options: https://revealjs.com/config/
         Reveal.initialize({
             // Display the page number of the current slide
@@ -50,13 +44,15 @@
 
             // reveal.js plugins
             plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealMermaid],
+
             mermaid: {
                 theme: "dark",
-                gitGraph: {
-                    showBranches: false,
-                    parallelCommits: true,
-                    rotateCommitLabel: false,
-                    showCommitLabel: false
+            },
+            mermaidPlugin: {
+                // The highlight plugin also highlights the mermaid code blocks before they are rendered,
+                // so turn the highlighted HTML back into the plain diagram source
+                beforeRender: (el) => {
+                    el.textContent = el.textContent;
                 }
             },
             width: "100%",
