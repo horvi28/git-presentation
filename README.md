@@ -31,70 +31,31 @@ Then, open your browser and go to `http://localhost:8000`.
 This will start a local server and open your presentation in the browser.
 It is also updated automatically on save.
 
-# learngitbranching.js
-
-* <https://learngitbranching.js.org/>
-
-# Exercises
+## Exercises
 
 * Since the presentation itself is a repository, you can directly try out the commands in the presentation.
 * Additionally, there are shell scripts in the repository that will create a folder for specific exercises and prepare a nested repository.
   * In the nested repository, you can try out the presented Git commands.
   * The shell script will also provide instructions for usage.
 
-## git add
+### git add
 
 * Run the `./git_add_example.sh` script.
 * It prepares a subdirectory where there are already some commits and some files in the working directory.
 * You can experiment with `git add -p`.
 
-## git bisect
+### git bisect
 
 * Run the `./git_bisect_example.sh` script.
 * The script will provide instructions on what you should do.
 
-## Recommended Settings
+### learngitbranching.js
 
-Here are some recommended settings that you can add to your global Git config (`~/.gitconfig`).
+A really great website to learn Git commands step by steps through challenges.
 
-```ini
-### Recommended Settings
-[column]
-    ui = auto               # Show branches in columns
-[branch]
-    sort = -committerdate   # Order branches by recent commit
-[push]
-    autoSetupRemote = true  # Automatically set up your local branch on the remote (useful when you create your branch locally)
-[pull]
-    rebase = true           # Rebase on pull by default (instead of merge)
-[help]
-    autocorrect = prompt    # If you mistype something, Git will prompt you to run the corrected command
-[diff]
-    algorithm = histogram   # Use the histogram algorithm for better diff results
-    colorMoved = plain      # Highlight moved lines in the diff view with different colors
+* <https://learngitbranching.js.org/>
 
-### Optional Settings (Matter of taste)
-[fetch]
-    prune = true            # Clean up branches on fetch
-    pruneTags = true        # Clean up tags on fetch
-[rerere]
-    enabled = true          # REuse REcorded REsolution
-    autoupdate = true       # Auto-update the REcorded REsolution
-[rebase]
-    autoSquash = true       # Enable `rebase --autosquash` by default
-    autoStash = true        # Before rebase, Git saves your stash and then re-applies it
-
-### Aliases (Optional)
-[alias]
-    adog = log --all --decorate --oneline --graph
-    workon = "!f() { git fetch origin $1:refs/remotes/origin/$1 && git remote set-branches --add origin $1 && git checkout $1; }; f"
-```
-
-More on the topic:
-
-* <https://blog.gitbutler.com/how-git-core-devs-configure-git/>
-
-### Single-Branch
+## Single-Branch
 
 * To clone a repository as a single branch, use the following command. It will clone the repository by only pulling the `main` branch:
 
@@ -145,3 +106,44 @@ More on the topic:
     ```
 
     After that, you can use it simply like this: `git workon <branch_name>`.
+
+## Recommended config options
+
+Here are some recommended settings that you can add to your global Git config (`~/.gitconfig`).
+
+```ini
+### Recommended Settings
+[column]
+    ui = auto               # Show branches in columns
+[branch]
+    sort = -committerdate   # Order branches by recent commit
+[push]
+    autoSetupRemote = true  # Automatically set up your local branch on the remote (useful when you create your branch locally)
+[pull]
+    rebase = true           # Rebase on pull by default (instead of merge)
+[help]
+    autocorrect = prompt    # If you mistype something, Git will prompt you to run the corrected command
+[diff]
+    algorithm = histogram   # Use the histogram algorithm for better diff results
+    colorMoved = plain      # Highlight moved lines in the diff view with different colors
+
+### Optional Settings (Matter of taste)
+[fetch]
+    prune = true            # Clean up branches on fetch
+    pruneTags = true        # Clean up tags on fetch
+[rerere]
+    enabled = true          # REuse REcorded REsolution
+    autoupdate = true       # Auto-update the REcorded REsolution
+[rebase]
+    autoSquash = true       # Enable `rebase --autosquash` by default
+    autoStash = true        # Before rebase, Git saves your stash and then re-applies it
+
+### Aliases (Optional)
+[alias]
+    adog = log --all --decorate --oneline --graph
+    workon = "!f() { git fetch origin $1:refs/remotes/origin/$1 && git remote set-branches --add origin $1 && git checkout $1; }; f"
+```
+
+More on the topic:
+
+* <https://blog.gitbutler.com/how-git-core-devs-configure-git/>
