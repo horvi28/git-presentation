@@ -64,21 +64,38 @@ Notes:
 
 ## Under the hood
 
-<!-- .slide: data-visibility="hidden" -->
-
 <div class="container">
 <div class="column">
 
-* **Blob** (**B**inary **L**arge **OB**ject) - File content stored as a binary object in the Git database.
-* **Tree** - Represents a directory and its content in Git. Points to blobs and other trees.
+* **Blob** (**B**inary **L**arge **OB**ject) - The content of a file
+* **Tree** - A directory: points to blobs and other trees, with their names
+* **Commit** - A snapshot: points to a tree and its parent commit(s), with the author and message
+* **Branch** - Just a pointer to a commit
 
 </div>
 <div class="column">
 
-![](https://git-scm.com/book/en/v2/images/data-model-1.png)
+![](https://git-scm.com/book/en/v2/images/data-model-3.png)
 
 </div>
 </div>
+
+<small>Image: [Pro Git book](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) by Scott Chacon and Ben Straub, CC BY-NC-SA 3.0</small>
+
+Notes:
+
+* Git stores everything as objects, and every object is named by the hash of its content.
+* A commit is not a diff, it is a snapshot of the whole project. It points to a tree, which is the root directory of the project.
+* If a file doesn't change, the new tree simply points to the same blob.
+* The same works for whole directories: `bak` is just a subdirectory in the third commit, with the same content as the whole first commit, so it points to the existing tree.
+* The commits point to their parents, and that is how the history is built.
+* And a branch? It is just a file with a commit hash in it. That is why creating a branch is so cheap.
+
+Demo:
+
+* `git cat-file -p HEAD` - The commit: tree, parent, author, message
+* `git cat-file -p HEAD^{tree}` - The tree: blobs and trees with their names
+* `git cat-file -p HEAD:README.md` - The blob: the content of the file
 
 ---
 
