@@ -509,7 +509,7 @@ More info:
 
 ## Comparison
 
-| Clone method                     | Objects | Deltas  | Files | Sub objects | Sub deltas | Sub files |   Size    |  Time  |
+| Clone method*                    | Objects | Deltas  | Files | Sub objects | Sub deltas | Sub files |   Size    |  Time  |
 | :------------------------------- | :-----: | :-----: | :---: | :---------: | :--------: | :-------: | :-------: | :----: |
 | Full repo                        | 572'410 | 403'778 | 5'331 |    4'164    |   2'044    |   1'111   | 367.7 MiB | 0m 51s |
 | `--depth 1`                      | 11'456  |  4'042  | 5'331 |    4'156    |   2'042    |   1'111   | 146.5 MiB | 0m 17s |
@@ -520,7 +520,7 @@ More info:
 | `--depth 1 --shallow-submodules` | 11'456  |  4'042  | 5'331 |    2'080    |    748     |   1'111   | 118.7 MiB | 0m 19s |
 <!-- .element: class="compact-table" -->
 
-<small>[apache/arrow](https://github.com/apache/arrow), `main` at `87eb47e`, cloned with `--recurse-submodules`</small>
+<small>*[apache/arrow](https://github.com/apache/arrow), `main` at `87eb47e`, cloned with `--recurse-submodules`</small>
 
 Notes:
 
@@ -539,32 +539,39 @@ Notes:
 * Only pull what is necessary!
 
 ```bash
-git clone --single-branch --branch develop <repo-url>
+# Only main is fetched, now and in the future
+git clone --single-branch --branch main <repo-url>
 
-git pull origin develop  # To pull only develop
+# To work on another branch: fetch it, add it to the fetch config, then check it out
+git fetch origin my-fancy-branch:refs/remotes/origin/my-fancy-branch
+git remote set-branches --add origin my-fancy-branch
+git checkout my-fancy-branch
 
-git checkout -b my-fancy-branch origin/my-fancy-branch  # To checkout a branch from remote
+# Back to a normal clone that fetches all branches
+git remote set-branches origin '*'
 ```
 
-| Scenario*               |  Time  |
-| :---------------------- | :----: |
-| git pull                | 31.09s |
-| git pull origin develop | 0.91s  |
+| Command*               | Time |
+| :--------------------- | :--: |
+| `git pull`             | 26s  |
+| `git pull origin main` |  7s  |
 
-*Here the develop was behind origin by 264 commits
+<small>*[apache/arrow](https://github.com/apache/arrow), 162 branches, `main` was 250 commits behind, median of 3 runs</small>
 
 Notes:
 
-* As usually everybody works on their own branch, we don't care about others' branches, only ours and develop. So why fetch and pull them?
+* As usually everybody works on their own branch, we don't care about others' branches, only ours and main. So why fetch and pull them?
 * Okay, but what does single branch exactly mean? We can either specify a branch of interest at cloning or change it later in the gitconfig.
-* The downside is that if we want to check out a branch that only exists on the remote, we have to specify that in the checkout command.
+* The downside is that if we want to check out a branch that only exists on the remote, we first have to tell git about it. Fetch the branch, add it with `git remote set-branches --add`, then a simple `git checkout` works and the branch tracks the remote one.
+* If you change your mind, `git remote set-branches origin '*'` turns it back into a normal clone, and the next `git fetch` downloads all branches.
+* The gain depends on how many branches the repository has and how long ago your last fetch was.
 
 Demo:
 
-* Show this in the terminal with `--dry-run`
-  * `time git pull --dry-run`
-  * `time git pull origin develop --dry-run`
-* Change in the config and show again: `.git/config`
+* Show the config: `.git/config`
+  * `git config --local remote.origin.fetch`
+  * Single branch: `+refs/heads/main:refs/remotes/origin/main`
+  * All branches: `+refs/heads/*:refs/remotes/origin/*`
 
 ---
 
@@ -696,10 +703,12 @@ git config --global alias.st 'status -uno'
 git config --global alias.forcepush 'push --force-with-lease'
 git config --global alias.adog 'log --all --decorate --oneline --graph'
 
-git config --local alias.workon '!f() { git checkout -b $1 origin/$1; }; f'
+git config --local alias.workon '!f() { git fetch origin $1:refs/remotes/origin/$1 &&
+                                        git remote set-branches --add origin $1 &&
+                                        git checkout $1; }; f'
 ```
 
-* Only use it when you have learned the command
+* Use it only when you have already learned the commands
 * `!` indicates that the alias should be run as a shell command not as a Git command
 
 Notes:
@@ -707,6 +716,7 @@ Notes:
 * What else can you do with your config? Of course create aliases.
 * Aliases are great. But my personal recommendation is to only use them for commands you have already learned. Otherwise, when someone asks you to help with Git, you will only remember your aliases and not the underlying command, which the other person obviously doesn't have.
 * If you are a really busy developer and speed really matters to you, you can create a shorter git status that doesn't look for untracked files.
+* The `workon` alias is a longer example. It does the steps from the single-branch slide in one go: fetches the branch, adds it to the fetch configuration and checks it out.
 * The exclamation mark `!` indicates that the command should be run as a shell command rather than a Git command.
 * Personally I don't use aliases, as I wanted to learn the commands.
 

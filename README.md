@@ -87,7 +87,7 @@ Here are some recommended settings that you can add to your global Git config (`
 ### Aliases (Optional)
 [alias]
     adog = log --all --decorate --oneline --graph
-    workon = "!f() { git checkout -b $1 origin/$1; }; f"
+    workon = "!f() { git fetch origin $1:refs/remotes/origin/$1 && git remote set-branches --add origin $1 && git checkout $1; }; f"
 ```
 
 More on the topic:
@@ -102,17 +102,19 @@ More on the topic:
     git clone --single-branch --branch develop <repoUrl>
     ```
 
-* To convert an already cloned repository to single-branch, edit your `.git/config` file:
+* To convert an already cloned repository to single-branch:
 
     ```bash
-    git config --local remote.origin.fetch refs/heads/develop:refs/remotes/origin/develop
+    git remote set-branches origin develop
     ```
 
 * To convert it back to fetching all branches:
 
     ```bash
-    git config --local remote.origin.fetch refs/heads/*:refs/remotes/origin/*
+    git remote set-branches origin '*'
     ```
+
+* Both commands only change the `remote.origin.fetch` setting in your `.git/config`. When you convert to single-branch, the remote branches you have already fetched stay. `git fetch --prune` does not remove them, because they are outside the new fetch configuration, so delete them with `git branch -r -d origin/<branch_name>`.
 
 #### Why?
 
@@ -126,16 +128,20 @@ More on the topic:
 
 #### Disadvantages
 
-* If you want to check out a new branch that you don't have locally, you must specify it during checkout. You can do this with the following command:
+* A single-branch clone doesn't know the other remote branches, so `git checkout <branch_name>` will fail. If you want to work on another branch, fetch it, add it to the fetch configuration, then check it out:
 
     ```bash
-    git checkout -b <branch_name> origin/<branch_name>
+    git fetch origin <branch_name>:refs/remotes/origin/<branch_name>
+    git remote set-branches --add origin <branch_name>
+    git checkout <branch_name>
     ```
 
-* If you don't want to type the branch name twice, you can create an alias for it:
+    After this the local branch tracks the remote one, so a plain `git pull` and `git push` work as usual.
+
+* To do these steps with one command, you can create an alias for it:
 
     ```bash
-    git config --global alias.workon '!f() { git checkout -b $1 origin/$1; }; f'
+    git config --global alias.workon '!f() { git fetch origin $1:refs/remotes/origin/$1 && git remote set-branches --add origin $1 && git checkout $1; }; f'
     ```
 
     After that, you can use it simply like this: `git workon <branch_name>`.
