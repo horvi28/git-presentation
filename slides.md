@@ -173,18 +173,22 @@ Notes:
 ## Reset things
 
 ```bash
-git restore --staged <filename>  # Unstage the given file
-git restore --staged .           # Unstage the current folder
-git reset                        # Unstage everything
-git reset <filename>             # Unstage changes in a file
+git restore --staged <filename>         # Unstage the given file
+git restore --staged .                  # Unstage the current folder
+git reset                               # Unstage everything
 
-git revert <commit SHA>          # Revert a specific commit (creates a new commit)
+git restore <filename>                  # Discard your local changes in the file
+git restore --source=HEAD~2 <filename>  # Get the file back from an older commit
+
+git revert <commit SHA>                 # Revert a specific commit (creates a new commit)
 ```
 
 Notes:
 
 * There are many options to unstage changes
 * The `restore` command can unstage specific files or folders
+* Without `--staged`, `git restore` throws away your local changes in the file. This is the modern replacement of `git checkout -- <filename>`.
+* With `--source`, you can get back a file from any commit, without changing the other files.
 * The advantage of `git revert` is that it's non-destructive. You can revert a buggy commit without rewriting the Git history.
 
 ---
@@ -245,7 +249,7 @@ gitGraph LR:
 * BUT: Rewrites the history!
   * Use with caution
 * Golden rule: Only for private branches
-  * `git push --force-with-lease`
+  * `git push --force-with-lease --force-if-includes`
 
 ```mermaid
 gitGraph LR:
@@ -266,7 +270,9 @@ Notes:
 
 * Rebase is a really great tool
 * Golden rule: Don't use rebase on branches that are shared with others, it could break the collaboration.
-  * If you do, push your changes with `git push --force-with-lease`
+  * If you do, push your changes with `git push --force-with-lease --force-if-includes`
+  * `--force-with-lease` only overwrites the remote branch if it is still where you last saw it. But if something fetched in the meantime (for example your IDE in the background), your remote-tracking branch is updated and the check passes, even though you have never seen those changes.
+  * `--force-if-includes` (since Git 2.30) closes this gap: it only allows the push if the remote changes are already part of your branch.
 
 ---
 
@@ -392,16 +398,19 @@ Notes:
 ## Random tips
 
 ```bash
-git mv                             # Tells git that you actually moved a file
+git mv                             # Moves a file and stages the change in one step
 git log --oneline                  # More concise view of the commits
 git log -1 <file>                  # Shows the last commit when 'file' was modified
+git log --follow <file>            # Shows the history of 'file', even across renames
 git log --diff-filter=D -- <file>  # Shows when 'file' was deleted
 git show --name-only --pretty=""   # Shows the modified files' names only
 ```
 
 Notes:
 
-* For renaming files, always use `git mv`! Otherwise git may think that you deleted the old file and created a new one.
+* `git mv` = `mv` + `git add`. Git doesn't store renames, it detects them from the content.
+* But use it for case-only renames (`File.txt` -> `file.txt`): on Windows and macOS, a case-only `mv` is invisible to git.
+* `git log <file>` stops at a rename, `--follow` continues before it.
 * You can get the last x commits when a file was modified.
 Or you can even figure out in which commit a certain file was deleted.
 
@@ -460,22 +469,32 @@ Demo:
 
   ```bash
   git commit -m "Fix bug"
-  git rebase -i <commit-id>
+  git rebase -i <commit-id>~1
   ```
 
 * Option 2: Use the `--fixup` and `--autosquash` features
 
   ```bash
   git commit --fixup=<commit-id>
-  git rebase --autosquash
+  git rebase --autosquash <commit-id>~1
   ```
 
 * Option 3: Rebase with edit mode
+
+  ```bash
+  git rebase -i <commit-id>~1  # Select "edit" for the buggy commit
+  # Fix the bug, then:
+  git add <file>
+  git commit --amend
+  git rebase --continue
+  ```
 
 Notes:
 
 * Now that we have found the bug in the last example, we can fix it by using `git rebase`.
 * There are actually 3 options for that.
+* Note the `~1`: the rebase has to start from the parent of the buggy commit, otherwise the buggy commit itself is not part of the rebase, and you can't squash the fix into it.
+* Since Git 2.44, `--autosquash` also works without `-i`, so you don't even have to touch the todo list.
 
 Demo:
 
@@ -493,7 +512,7 @@ Let's speed up cloning
 
 ```bash
 git clone --depth 1 <repo-url>  # If you don't care about the history, just want the repo
-git pull --unshallow            # Unshallow a clone later
+git fetch --unshallow           # Unshallow a clone later
 
 git clone --recurse-submodules --shallow-submodules <repo-url>  # Clone with shallow submodules
 git submodule update --init --recursive --recommend-shallow     # Update with shallow submodules
@@ -510,6 +529,7 @@ Notes:
 * `--shallow-submodules` - Will clone only the latest commit in the submodules, so like `depth 1` for the submodules. You can also use this when updating the submodules.
 * `--single-branch` - Useful for working on a specific branch without fetching others.
 * `--filter=blob:none` - Ideal when file contents are not immediately needed. However, it makes `git blame` slower, as the history is pulled at that time, not during cloning.
+* For really big repositories, Git also ships with `scalar`. `scalar clone <repo-url>` sets up a blobless clone, a file system monitor and background maintenance in one go. In an existing repository, `git maintenance start` does the background maintenance part.
 
 More info:
 
@@ -707,7 +727,7 @@ Notes:
 
 ```bash
 git config --global alias.st 'status -uno'
-git config --global alias.forcepush 'push --force-with-lease'
+git config --global alias.forcepush 'push --force-with-lease --force-if-includes'
 git config --global alias.adog 'log --all --decorate --oneline --graph'
 
 git config --local alias.workon '!f() { git fetch origin $1:refs/remotes/origin/$1 &&
@@ -723,6 +743,7 @@ Notes:
 * What else can you do with your config? Of course create aliases.
 * Aliases are great. But my personal recommendation is to only use them for commands you have already learned. Otherwise, when someone asks you to help with Git, you will only remember your aliases and not the underlying command, which the other person obviously doesn't have.
 * If you are a really busy developer and speed really matters to you, you can create a shorter git status that doesn't look for untracked files.
+  * A better way to speed up `git status` in big repositories: `git config core.fsmonitor true` and `git config core.untrackedCache true`. Git then watches the file changes in the background, and still shows the untracked files.
 * The `workon` alias is a longer example. It does the steps from the single-branch slide in one go: fetches the branch, adds it to the fetch configuration and switches to it.
 * The exclamation mark `!` indicates that the command should be run as a shell command rather than a Git command.
 * Personally, I don't use aliases, because I wanted to learn the commands.
