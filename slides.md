@@ -605,10 +605,36 @@ Notes:
 * I made some statistics with the clone time and size.
 * I used the public Apache Arrow repository, because it has a big history and also submodules. You can reproduce the numbers with `scripts/clone_benchmark.sh`.
 * You can see that the fastest option is `--depth 1`, where we don't download any history information. This means that the history takes up a much bigger part of a repository than the current files.
-* The `--filter` options are a good middle way: you keep the full history, but the clone is about twice as fast.
+* The `--filter` options are a middle way: you keep the commit history, but the clone is about twice as fast. The missing file contents (and with `tree:0` also the directories) are downloaded later, when you need them.
 * The submodules are still cloned with their full history, unless you also use `--shallow-submodules`. That is why the combination is the smallest.
 * `--single-branch` hardly helps here. The repository has 162 branches, but most of them share their history with `main`, so there is not much extra to download. It matters more when the other branches have a lot of their own commits.
 * These are single measurements, so the times can differ a bit on every run.
+* But the fastest clone is not always the best one, see the next slide.
+
+---
+
+## Which clone should I use?
+
+| Use case*                                           | Clone                | Then fetch with |
+| :-------------------------------------------------- | :------------------- | :-------------- |
+| Daily work                                          | Full clone           | Full fetch      |
+| Daily work, huge repository                         | `--filter=blob:none` | Full fetch      |
+| Daily work, many people with their own branches\*\* | `--single-branch`    | Full fetch      |
+| CI, deleted after the build                         | `--depth 1`          | Don't fetch     |
+| CI that needs the history                           | `--filter=tree:0`    | Don't fetch     |
+
+* Avoid shallow fetches and fetching into treeless clones: they are expensive for the server
+
+<small>*Source: [GitHub: a data-driven study on cloning behaviors](https://blog.github.com/open-source/git/git-clone-a-data-driven-study-on-cloning-behaviors/) (2020)<br>
+\*\*Not part of the GitHub study, see the next slide</small>
+
+Notes:
+
+* GitHub measured the different clone and fetch options on their servers.
+* For the client, the shallow clone is the fastest.
+* Their recommendation for daily work is a full clone with full fetches, or a blobless clone for really big repositories.
+* Shallow and treeless clones are for CI, where the clone is thrown away after the build.
+* The single-branch row is my own recommendation, not from the study. The more people push their own feature branches, the more you save.
 
 ---
 
@@ -779,6 +805,11 @@ Notes:
   * By default, a conflict only shows the two conflicting versions. With `zdiff3`, you also see the original version in the middle (after the `|||||||` line), so you know who changed what.
 * updateRefs
   * If you have stacked branches (a branch based on another feature branch) and you rebase the top one, the branches in between are moved along too. Without it, you would have to rebase them one by one.
+  * This is what makes "stacked PRs" practical with plain git: splitting a big feature into small PRs that build on each other, so each one is easier to review.
+
+More info:
+
+* <https://newsletter.pragmaticengineer.com/p/stacked-diffs>
 
 ---
 
