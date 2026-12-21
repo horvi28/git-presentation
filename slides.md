@@ -151,8 +151,8 @@ git add --patch
 ### Stash like a pro
 
 ```bash
-git stash save "message"    # Stash with a message
-git stash save -u           # Stash untracked files as well
+git stash push -m "message" # Stash with a message
+git stash push -u           # Stash untracked files as well
 git stash list              # Look into stash
 git stash show stash@{2}    # Look into a specific stash entry - summary
 git stash show -p 2         # Look into a specific stash entry - detailed diff
@@ -162,7 +162,8 @@ git stash apply/pop/drop 3  # Apply/pop/drop a specific stash entry
 Notes:
 
 * You can add a message to a stash entry as well
-* By default, `git stash` equals with `git stash save`
+* By default, `git stash` equals `git stash push`
+  * `git stash save` does the same, but it is deprecated
 * To stash untracked files, use the `-u` option
 * You can list stash entries and view any of them. You can even apply any entry, not just the top one.
 * It's recommended to keep the stash clean and use it only for short-term purposes. Anything important should be committed or pushed somewhere. If something stays in the stash for too long, it's probably not needed.
