@@ -134,32 +134,55 @@ Here are some recommended settings that you can add to your global Git config (`
 ```ini
 ### Recommended Settings
 [column]
-    ui = auto               # Show branches in columns
+    ui = auto                 # Show branches in columns
 [branch]
-    sort = -committerdate   # Order branches by recent commit
-[push]
-    autoSetupRemote = true  # Automatically set up your local branch on the remote (useful when you create your branch locally)
-[pull]
-    rebase = true           # Rebase on pull by default (instead of merge)
+    sort = -committerdate     # Order branches by recent commit
 [help]
-    autocorrect = prompt    # If you mistype something, Git will prompt you to run the corrected command
+    autocorrect = prompt      # If you mistype something, Git will prompt you to run the corrected command
+[tag]
+    sort = version:refname    # Order tags by version number instead of alphabetically, e.g. v1.10 comes after v1.9
+[push]
+    autoSetupRemote = true    # Automatically set up your local branch on the remote (useful when you create your branch locally)
+    followTags = true         # When pushing a branch, also push annotated tags that are reachable from that branch
+[pull]
+    rebase = true             # Rebase on pull by default (instead of merge)
 [diff]
-    algorithm = histogram   # Use the histogram algorithm for better diff results
-    colorMoved = plain      # Highlight moved lines in the diff view with different colors
+    algorithm = histogram     # Use the histogram algorithm for better diff results
+    colorMoved = plain        # Highlight moved lines in the diff view with different colors
+    colorMovedWS = allow-indentation-change # Re-indented lines are also shown as moved
+    mnemonicPrefix = true     # Uses more descriptive prefixes in diffs
+    renames = copies          # Detect renames and copies in diffs
+[commit]
+    verbose = true            # Shows the diff in the commit message editor
+[merge]
+    conflictStyle = zdiff3    # Show the base version in conflicts too, with the common lines moved out
 
 ### Optional Settings (Matter of taste)
 [fetch]
-    prune = true            # Clean up branches on fetch
-    pruneTags = true        # Clean up tags on fetch
+    prune = true              # Clean up branches on fetch
+    pruneTags = true          # Clean up tags on fetch. Note: It also deletes local tags that don't exist on the remote!
 [rerere]
-    enabled = true          # REuse REcorded REsolution
-    autoupdate = true       # Auto-update the REcorded REsolution
+    enabled = true            # REuse REcorded REsolution
+    autoupdate = true         # Auto-update the REcorded REsolution
 [rebase]
-    autoSquash = true       # Enable `rebase --autosquash` by default
-    autoStash = true        # Before rebase, Git saves your stash and then re-applies it
+    autoSquash = true         # Enable `rebase --autosquash` by default
+    autoStash = true          # Before rebase, Git saves your stash and then re-applies it
+    updateRefs = true         # When rebasing stacked branches, the branches in between move along too
+[core]
+    untrackedCache = true     # Cache the untracked files, so `git status` doesn't have to scan every directory again
+    fsmonitor = true          # Watch file changes in the background for a faster `git status` (built-in on Windows and macOS only)
+
+### If you use submodules
+[status]
+    submodulesummary = 3       # Show up to 3 new commits per changed submodule
+[diff]
+    submodule = log            # Show the submodule commit messages instead of only the hashes
+[push]
+    recurseSubmodules = check  # Refuse to push if a referenced submodule commit is not pushed yet
 
 ### Aliases (Optional)
 [alias]
+    st = status -sb            # Short status with the branch and its ahead/behind info
     adog = log --all --decorate --oneline --graph
     workon = "!f() { git fetch origin $1:refs/remotes/origin/$1 && git remote set-branches --add origin $1 && git switch $1; }; f"
 ```
