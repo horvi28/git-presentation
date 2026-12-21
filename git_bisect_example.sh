@@ -30,11 +30,11 @@ exit 0
 EOL
 
 # Make it executable
-chmod +x healtcheck.sh
+chmod +x healthcheck.sh
 
 # Commit it
 git add healthcheck.sh
-git commit -m "Initial working version of healtcheck.sh"
+git commit -m "Initial working version of healthcheck.sh"
 echo ""
 
 # Add a tag for this version
@@ -78,7 +78,7 @@ echo -e "\n\n"
 ## Final words
 echo -e "\033[1;34m[INFO]\033[0m Demo repository is ready for bisecting!"
 echo -e "You find it in the \033[1;32mgit_bisect_example\033[0m folder: \033[1;32mcd git_bisect_example\033[0m"
-echo -e "You can test if the repository in a working state with \033[1;32m./healthcheck.sh\033[0m". Run this script for every commit you want to test.
+echo -e "You can test if the repository is in a working state with \033[1;32m./healthcheck.sh\033[0m. Run this script for every commit you want to test."
 echo -e "To start bisecting, run: \033[1;32mgit bisect start\033[0m"
 echo -e "Then, mark the current commit as bad: \033[1;32mgit bisect bad\033[0m"
 echo -e "We know the v1.0 was a good commit, so let's mark it as good: \033[1;32mgit bisect good v1.0\033[0m" # Btw: To find the very first commit can be found by git rev-list --max-parents=0 HEAD

@@ -96,16 +96,16 @@ More on the topic:
 
 ### Single-Branch
 
-* To clone a repository as a single branch, use the following command. It will clone the repository by only pulling the `develop` branch:
+* To clone a repository as a single branch, use the following command. It will clone the repository by only pulling the `main` branch:
 
     ```bash
-    git clone --single-branch --branch develop <repoUrl>
+    git clone --single-branch --branch main <repoUrl>
     ```
 
 * To convert an already cloned repository to single-branch:
 
     ```bash
-    git remote set-branches origin develop
+    git remote set-branches origin main
     ```
 
 * To convert it back to fetching all branches:
@@ -118,7 +118,7 @@ More on the topic:
 
 #### Why?
 
-* We usually don't care about others' branches, only ours and the `develop` branch (at least in a big project).
+* We usually don't care about others' branches, only ours and the `main` branch (at least in a big project).
 
 #### Advantages
 

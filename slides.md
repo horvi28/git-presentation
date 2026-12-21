@@ -14,7 +14,7 @@ Notes:
 
 ### Why git?
 
-<dic class="container">
+<div class="container">
 <div class="column">
 
 * Free and open source
@@ -39,7 +39,7 @@ Notes:
 
 ## Definitions
 
-<dic class="container">
+<div class="container">
 <div class="column">
 
 * **Working directory** - Local files currently checked out. Represents the current state of the project.
@@ -66,7 +66,7 @@ Notes:
 
 <!-- .slide: data-visibility="hidden" -->
 
-<dic class="container">
+<div class="container">
 <div class="column">
 
 * **Blob** (**B**inary **L**arge **OB**ject) - File content stored as a binary object in the Git database.
@@ -125,7 +125,7 @@ Notes:
 git add .                # Add everything in the current folder
 git add src              # Add files in a specific folder
 git add *.txt            # Add all `.txt` files
-git add --exclude=*.log  # Exclude specific files
+git add . ':!*.log'      # Add everything except `.log` files
 git add --patch / -p     # Interactive staging, you can add changes hunk by hunk
 ```
 
@@ -190,7 +190,7 @@ Notes:
 
 ## Don't lose your HEAD
 
-* **HEAD** - Points to the last commit
+* **HEAD** - Points to the currently checked out commit
 * **ORIG_HEAD** - A backup reference to HEAD before drastic changes
 * **FETCH_HEAD** - The most recently fetched branch
 * **MERGE_HEAD** - The commit(s) being merged with `git merge`
@@ -202,7 +202,7 @@ git reflog  # View the history of HEAD
 
 Notes:
 
-* You probably already know what HEAD is: a pointer to the last commit.
+* You probably already know what HEAD is: a pointer to the commit you have currently checked out, usually the last commit of your current branch.
 * Besides HEAD, there are other pointers:
   * **ORIG_HEAD** is the most important. Before drastic changes (like rebase, merge, or reset), Git creates a backup of HEAD so you can recover from any changes.
   * The others are less commonly used, but they are listed here for reference.
@@ -322,7 +322,7 @@ git reset --hard HEAD@{2}    # Go back 2 entries in the reflog
 <!-- .element: class="fragment" -->
 
 ```bash
-git reset --hard origin/develop  # Reset back to the state of develop on the remote
+git reset --hard origin/main     # Reset back to the state of main on the remote
 ```
 <!-- .element: class="fragment" -->
 
@@ -410,14 +410,14 @@ git bisect bad HEAD          # Mark HEAD as bad
 git bisect good <commit-id>  # Mark the good commit
 
 git bisect start HEAD v1.0   # Start a bisect between HEAD and v1.0
-git bisect run test.sh       # Automate the bisecting
+git bisect run ./test.sh     # Automate the bisecting
 
 git bisect old/new           # Alternative terms
 ```
 
 Notes:
 
-* There is a `healtcheck.sh` script in the repo, which returns true if the repo is in working state, and returns false if not. Beside that it also echo "OK" or "NOK".
+* There is a `healthcheck.sh` script in the repo, which returns true if the repo is in working state, and returns false if not. Beside that it also echo "OK" or "NOK".
   * Under the hood it just az `exit 0` or `exit 1`.
   * But the good thing the we can use this script to automate bisecting.
 * Let's find the buggy commit.
@@ -430,7 +430,7 @@ Demo:
   ./git_bisect_example.sh
   cd git_bisect_example
   ./healthcheck.sh
-  git reset --hard HEAD^`
+  git reset --hard HEAD^
   ```
 
 * Bisecting
@@ -440,7 +440,7 @@ Demo:
     * Mark good commit: `git bisect good v1.0`
   * Do this automatically
     * You can also directly mark the bad and good commit: `git bisect start HEAD v1.0`
-    * To run bisect automatically: `git bisect run healthcheck.sh`
+    * To run bisect automatically: `git bisect run ./healthcheck.sh`
 
 ---
 
@@ -488,7 +488,7 @@ git pull --unshallow            # Unshallow a clone later
 git clone --recurse-submodules --shallow-submodules <repo-url>  # Clone with shallow submodules
 git submodule update --init --recursive --recommend-shallow     # Update with shallow submodules
 
-git clone --single-branch --branch develop <repo-url>  # Focus on a specific branch
+git clone --single-branch --branch main <repo-url>  # Focus on a specific branch
 
 git clone --filter=blob:none <repo-url>  # Clone blobless repository
 ```
@@ -606,7 +606,7 @@ These will result in:
 
 ```bash
 git config --global column.ui auto             # Show branches in columns
-git config --global branch.sort -commiterdate  # Order branches by recent commit
+git config --global branch.sort -committerdate # Order branches by recent commit
 
 git config --global diff.colorMoved plain      # Highlight moved lines
 
@@ -736,7 +736,7 @@ Demo:
 * `man giteveryday`
 * `curl cheat.sh/git`
 * <https://learngitbranching.js.org/>
-* <https://git-scm.com/book/id/v2>
+* <https://git-scm.com/book/en/v2>
 * <https://speakerdeck.com/schacon/so-you-think-you-know-git>
 
 Notes:
