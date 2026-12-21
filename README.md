@@ -6,7 +6,7 @@ This is a web-based presentation created with the help of [reveal.js](https://re
 
 ### Browser
 
-You can view it in your browser here: <https://pages.github.com/horvi28/git_presentation/>
+You can view it in your browser here: <https://horvi28.github.io/git_presentation/>
 
 ### To watch it locally
 
@@ -51,9 +51,22 @@ It is also updated automatically on save.
 
 ### learngitbranching.js
 
-A really great website to learn Git commands step by steps through challenges.
+A really great website to learn Git commands step by step through challenges.
 
 * <https://learngitbranching.js.org/>
+
+### Clone benchmark
+
+The `scripts/clone_benchmark.sh` script measures how the different `git clone` options affect the clone. The comparison table in the presentation was created with it.
+
+```bash
+./scripts/clone_benchmark.sh --url <repo-url> --branch <branch>
+```
+
+* It clones the repository once for every option, with `--recurse-submodules`, into a temporary directory that is deleted at the end.
+* It prints a Markdown table with the number of objects, deltas and files (also for the submodules), the size of the clone and the time.
+* Every option is measured only once, so run it more than once if you want to compare the times.
+* A big repository can take a while and needs several GiB of free disk space.
 
 ## Single-Branch
 
@@ -97,7 +110,7 @@ A really great website to learn Git commands step by steps through challenges.
     git checkout <branch_name>
     ```
 
-    After this the local branch tracks the remote one, so a plain `git pull` and `git push` work as usual.
+    After this, the local branch tracks the remote one, so a plain `git pull` and `git push` work as usual.
 
 * To do these steps with one command, you can create an alias for it:
 
@@ -106,6 +119,13 @@ A really great website to learn Git commands step by steps through challenges.
     ```
 
     After that, you can use it simply like this: `git workon <branch_name>`.
+
+* The added branches stay in the fetch configuration under their exact names. When such a branch is deleted on the remote (for example after its PR was merged), every `git fetch` and `git pull` fails with `fatal: couldn't find remote ref refs/heads/<branch_name>`. `fetch.prune` doesn't help here. To clean up, reset the fetch configuration to `main` and delete the leftover remote-tracking branch:
+
+    ```bash
+    git remote set-branches origin main
+    git branch -r -d origin/<branch_name>
+    ```
 
 ## Recommended config options
 
@@ -147,3 +167,7 @@ Here are some recommended settings that you can add to your global Git config (`
 More on the topic:
 
 * <https://blog.gitbutler.com/how-git-core-devs-configure-git/>
+
+## License
+
+The slides and scripts are licensed under the [MIT License](LICENSE). The images and the video in the `assets` folder and the linked images belong to their respective owners.
