@@ -49,7 +49,7 @@ Notes:
 </div>
 <div class="column">
 
-![](https://miro.medium.com/v2/resize:fit:1400/1*u9ALdEDSo8oOP-ws-4zB8A.png)
+![](assets/git_areas.svg)
 
 </div>
 </div>

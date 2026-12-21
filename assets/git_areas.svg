@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f5fbf"/>
+      <stop offset="1" stop-color="#2a70d8"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4757"/>
+      <stop offset="0.5" stop-color="#f25f6e"/>
+      <stop offset="1" stop-color="#d9576a"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#47455a"/>
+      <stop offset="1" stop-color="#2f2c42"/>
+    </linearGradient>
+    <marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 L 2.5 5 z" fill="#ffffff"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#fecd57"/>
+
+  <g font-family="'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <rect x="405" y="72" width="470" height="164" fill="url(#blue)"/>
+    <text x="640" y="168" font-size="44">Working directory</text>
+
+    <rect x="405" y="278" width="470" height="164" fill="url(#red)"/>
+    <text x="640" y="374" font-size="44">Staging area</text>
+
+    <rect x="405" y="484" width="470" height="164" fill="url(#dark)"/>
+    <text x="640" y="580" font-size="44">Repository</text>
+
+    <text x="255" y="252" font-size="40">git add</text>
+    <text x="1038" y="457" font-size="40">git commit</text>
+  </g>
+
+  <g fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" marker-end="url(#head)">
+    <!-- git add: from the working directory down to the staging area -->
+    <path d="M 322 108 C 290 78, 225 85, 215 160"/>
+    <path d="M 238 292 C 205 345, 245 392, 302 392"/>
+    <!-- git commit: from the staging area down to the repository -->
+    <path d="M 968 322 C 1010 290, 1075 310, 1068 380"/>
+    <path d="M 1072 496 C 1100 560, 1050 600, 1005 590"/>
+  </g>
+</svg>
