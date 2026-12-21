@@ -92,7 +92,7 @@ Notes:
 
 * That's it. It's that simple.
 * To start using Git, you don't need any GitHub, Bitbucket, or other accounts. Just type `git init` in a folder you want to track with Git, and everything is ready. Of course git itself should be installed on your machine.
-* Why I want to emphasize this? Because tracking your side projects with Git is great and can save you from losing changes or help you recover if you mess something up.
+* Why do I want to emphasize this? Because tracking your side projects with Git is great and can save you from losing changes or help you recover if you mess something up.
 * You can add a Git remote later if you want to share your project or collaborate.
 * As an example, I keep all my notes in markdown files and track them with Git. Overkill? Maybe, but this way, I can keep all my notes in sync across my devices.
 * Fun fact: This presentation is also tracked with Git.
@@ -113,7 +113,7 @@ git commit -m "short message" -m "longer message to explain why I did this"
 Notes:
 
 * A good commit is a unit of changes that logically belong together.
-* A commit should build independently, meaning it should not only build with the next 5 commit. So make sure the every commits of the history result in a building software.
+* A commit should build independently, meaning it should not only build together with the next 5 commits. So make sure that every commit in the history results in software that builds.
 * It should have a descriptive message, and you can also include a longer description in the commit body.
 * In Git, it's hard to lose something that's already committed. It will exist in the history forever, even if there's no pointer to it.
 
@@ -207,7 +207,7 @@ Notes:
 * Besides HEAD, there are other pointers:
   * **ORIG_HEAD** is the most important. Before drastic changes (like rebase, merge, or reset), Git creates a backup of HEAD so you can recover from any changes.
   * The others are less commonly used, but they are listed here for reference.
-* What's more interesting is that the entire history of HEAD is stored. That is the `git reflog`, I'll show examples of this later.
+* What's more interesting is that the entire history of HEAD is stored. That is the `git reflog`. I'll show examples of this later.
 
 More info:
 
@@ -222,7 +222,7 @@ More info:
 ## Merge
 
 * Creates a special merge commit, which has two parents
-* Does not overwrite the history, but could lead to a messy history
+* Does not overwrite the history, but can lead to a messy history
 
 ```mermaid
 gitGraph LR:
@@ -329,15 +329,15 @@ git reset --hard origin/main     # Reset back to the state of main on the remote
 
 Notes:
 
-Let's make it a little bit interactive. I'll describe scenarios, and you can tell me which Git command would you use.
+Let's make it a little bit interactive. I'll describe scenarios, and you can tell me which Git command you would use.
 
 * Have you forgotten to add something in the last commit? - The easiest way is to change it with `git commit --amend`. This allows you to add something to the last commit and edit the commit message at the same time.
-* You want to split the last commit into two commits. - You can use either `git reset --soft` or `git reset --mixed`, depending on whether you want your changes staged or unstaged. As we want to create two other commit, make sense to use `--mixed` and only add those files to the staging area again that we want to commit first.
+* You want to split the last commit into two commits. - You can use either `git reset --soft` or `git reset --mixed`, depending on whether you want your changes staged or unstaged. As we want to create two new commits, it makes sense to use `--mixed` and add only those files to the staging area again that we want to commit first.
 
 Okay, going harder.
 
 * Let's say you completely want to remove your last two commits. - You can do that with `git reset --hard`.
-* Then you realize that you still want those two commits. - You can recover with `ORIG_HEAD`. As I said it is really hard to lose something that is already committed.
+* Then you realize that you still want those two commits. - You can recover with `ORIG_HEAD`. As I said, it is really hard to lose something that is already committed.
 * What if you messed up a rebase and want to recover, but you've already made other changes, so ORIG_HEAD can't save you? - You can use `git reflog`
 * Everything is messed up, and you want to have the same state as on origin.
 
@@ -367,10 +367,10 @@ git checkout -b b2      # Create a new branch and directly check it out with the
 git commit
 git checkout b1         # Let's go back to b1
 git merge main          # If we need that specific commit, we can merge main into our branch
-git reset --hard HEAD^  # Ah it is so ugly, we rather want to use rebase
+git reset --hard HEAD^  # Ah, it is so ugly, we would rather use rebase
 git rebase main         # Rebase on main
 git rebase -i main      # Change the order. Why? ...
-git commit --amend      # ...because I've forgot to add something to C4
+git commit --amend      # ...because I forgot to add something to C4
 git cherry-pick C6      # Let's say I need that commit from C6
 git revert HEAD         # But I don't really need it, I just want to test it
 git reset --hard main~3 # Oh, I messed up everything, let's go back to the beginning
@@ -392,7 +392,7 @@ git show --name-only --pretty=""   # Shows the modified files' names only
 
 Notes:
 
-* For renaming files, always use `git mv`! Otherwise git perhaps will think that you deleted the old file and created a new one.
+* For renaming files, always use `git mv`! Otherwise git may think that you deleted the old file and created a new one.
 * You can get the last x commits when a file was modified.
 Or you can even figure out in which commit a certain file was deleted.
 
@@ -418,9 +418,9 @@ git bisect old/new           # Alternative terms
 
 Notes:
 
-* There is a `healthcheck.sh` script in the repo, which returns true if the repo is in working state, and returns false if not. Beside that it also echo "OK" or "NOK".
-  * Under the hood it just az `exit 0` or `exit 1`.
-  * But the good thing the we can use this script to automate bisecting.
+* There is a `healthcheck.sh` script in the repo, which returns true if the repo is in a working state, and false if not. Besides that, it also echoes "OK" or "NOK".
+  * Under the hood, it is just an `exit 0` or `exit 1`.
+  * But the good thing is that we can use this script to automate bisecting.
 * Let's find the buggy commit.
 
 Demo:
@@ -465,8 +465,8 @@ Demo:
 
 Notes:
 
-* Now we have found the bug in the last example, we can fix it by using `git rebase`.
-* There is actually 3 option for that.
+* Now that we have found the bug in the last example, we can fix it by using `git rebase`.
+* There are actually 3 options for that.
 
 Demo:
 
@@ -527,7 +527,7 @@ Notes:
 
 * I made some statistics with the clone time and size.
 * I used the public Apache Arrow repository, because it has a big history and also submodules. You can reproduce the numbers with `scripts/clone_benchmark.sh`.
-* You can see that the fastest option is `--depth 1`, where we don't download any history information. This means that the biggest proportion in a repository is the history compared to the actual text files.
+* You can see that the fastest option is `--depth 1`, where we don't download any history information. This means that the history takes up a much bigger part of a repository than the current files.
 * The `--filter` options are a good middle way: you keep the full history, but the clone is about twice as fast.
 * The submodules are still cloned with their full history, unless you also use `--shallow-submodules`. That is why the combination is the smallest.
 * `--single-branch` hardly helps here, because the repository has only a few long-lived branches. It matters more in repositories with many branches.
@@ -561,7 +561,7 @@ git remote set-branches origin '*'
 
 Notes:
 
-* As usually everybody works on their own branch, we don't care about others' branches, only ours and main. So why fetch and pull them?
+* As usual, everybody works on their own branch, we don't care about others' branches, only ours and main. So why fetch and pull them?
 * Okay, but what does single branch exactly mean? We can either specify a branch of interest at cloning or change it later in the gitconfig.
 * The downside is that if we want to check out a branch that only exists on the remote, we first have to tell git about it. Fetch the branch, add it with `git remote set-branches --add`, then a simple `git checkout` works and the branch tracks the remote one.
 * If you change your mind, `git remote set-branches origin '*'` turns it back into a normal clone, and the next `git fetch` downloads all branches.
@@ -586,18 +586,18 @@ Demo:
 
 Notes:
 
-* Why? Because others will download your branch next time when they fetch or pull, and actually no one cares about your new empty branch.
+* Why? Because others will download your branch the next time they fetch or pull, and actually no one cares about your new empty branch.
 * Only push your branch if you want to share the changes with someone or have already finished your task and want to open a PR.
   * You can even clean up your history with interactive rebase.
   * Remote is not for backup, the commits themselves are a backup.
 * Moreover, you can already test a lot of things locally before pushing.
-* Only open a PR when your feature is really ready, so it is building, you have tested against unit tests, and so on. If there are things that you can't test locally, but you know that your PR could have an effect on something more heavy to run locally, then you can run a parametrized job. And open a PR only after that.
-  * If someone wants to start reviewing your code already, while you still working or testing -> DRAFT PR.
+* Only open a PR when your feature is really ready, so it builds, it passes the unit tests, and so on. If there are things that you can't test locally, but you know that your PR could have an effect on something that is too heavy to run locally, then you can run a parametrized job. And open a PR only after that.
+  * If someone wants to start reviewing your code already, while you are still working or testing -> DRAFT PR.
 
 These will result in:
 
 * Decreasing the burden on our resources
-* Increasing the quality of our work submitted for review -> By cleaning up we can also hide all our mistake
+* Increasing the quality of our work submitted for review -> By cleaning up, we can also hide all our mistakes
 * Saving time for the reviewer
 * Overall, communicating with the remote will be faster
 
@@ -630,7 +630,7 @@ Notes:
   * The `--local` option applies only to the current repository.
   * The `--global` option is for your user.
   * The `--system` option is system-wide for all users.
-  * The `--worktree` option is special one, if you have multiple worktrees in your repository. I won't talk about that now.
+  * The `--worktree` option is a special one, for when you have multiple worktrees in your repository. I won't talk about that now.
 
 Demo:
 
@@ -719,7 +719,7 @@ Notes:
 * If you are a really busy developer and speed really matters to you, you can create a shorter git status that doesn't look for untracked files.
 * The `workon` alias is a longer example. It does the steps from the single-branch slide in one go: fetches the branch, adds it to the fetch configuration and checks it out.
 * The exclamation mark `!` indicates that the command should be run as a shell command rather than a Git command.
-* Personally I don't use aliases, as I wanted to learn the commands.
+* Personally, I don't use aliases, because I wanted to learn the commands.
 
 Demo:
 
