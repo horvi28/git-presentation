@@ -237,8 +237,6 @@ gitGraph LR:
     merge feature
 ```
 
-Notes:
-
 ---
 
 ## Rebase
@@ -663,13 +661,10 @@ To push the current branch and set the remote as upstream, use
 
 Notes:
 
-* As we have migrated to GitHub, we have to create our branches locally. This is great, we should have done this before as well.
-  * But now, every time you create a branch and want to push it, you get a message that the branch doesn't exist on the remote.
-
 Demo:
 
 * Autosetup
-  * Create a branch: `git checkout -b random`
+  * Create a branch: `git switch -c random`
   * Try to push it: `git push`
 
 ---
