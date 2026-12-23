@@ -6,7 +6,7 @@ This is a web-based presentation created with the help of [reveal.js](https://re
 
 ### Browser
 
-You can view it in your browser here: <https://horvi28.github.io/git_presentation/>
+You can view it in your browser here: <https://horvi28.github.io/git-presentation/>
 
 ### To watch it locally
 
