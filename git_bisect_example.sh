@@ -6,10 +6,10 @@ if [ -d "git_bisect_example" ]; then
     rm -rf git_bisect_example
 fi
 mkdir git_bisect_example
-cd git_bisect_example #|| exit 1
+cd git_bisect_example || exit 1
 
 echo -e "\033[1;34m[INFO]\033[0m Creating example git repository...\n"
-git init
+git init -b main
 git config --local core.autocrlf input # For the line endings
 echo -e "\n"
 
@@ -29,11 +29,11 @@ echo -e "\nHealthcheck: OK"
 exit 0
 EOL
 
-# Make it executable
+# Make it executable, also in the repository (on Windows, chmod alone is not enough)
 chmod +x healthcheck.sh
 
 # Commit it
-git add healthcheck.sh
+git add --chmod=+x healthcheck.sh
 git commit -m "Initial working version of healthcheck.sh"
 echo ""
 
@@ -60,7 +60,7 @@ echo -e "\nHealthcheck: NOK"
 exit 1
 EOL
 
-git add healthcheck.sh
+git add --chmod=+x healthcheck.sh
 git commit -m "Change the logic in healthcheck" -m "Haha, actually this is a bug"
 echo ""
 

@@ -496,7 +496,6 @@ Demo:
   ./git_bisect_example.sh
   cd git_bisect_example
   ./healthcheck.sh
-  git reset --hard HEAD^
   ```
 
 * Bisecting

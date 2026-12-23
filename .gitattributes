@@ -1,0 +1,2 @@
+# Keep LF line endings in shell scripts, also in a Windows checkout, otherwise bash fails on the CR characters
+*.sh text eol=lf
